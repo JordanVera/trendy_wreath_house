@@ -16,24 +16,21 @@ const VALID_CATEGORIES = new Set<string>(["all", "residential", "commercial", "s
 
 export function PortfolioGrid() {
   const searchParams = useSearchParams();
-  const initialParam = searchParams.get("category") ?? "all";
-  const initialCategory = VALID_CATEGORIES.has(initialParam)
-    ? (initialParam as "all" | PortfolioCategory)
+  const paramRaw = searchParams.get("category") ?? "all";
+  const paramCategory = VALID_CATEGORIES.has(paramRaw)
+    ? (paramRaw as "all" | PortfolioCategory)
     : "all";
 
-  const [selectedCategory, setSelectedCategory] = useState<"all" | PortfolioCategory>(initialCategory);
+  const [override, setOverride] = useState<{
+    sourceParam: string;
+    category: "all" | PortfolioCategory;
+  } | null>(null);
+  const selectedCategory =
+    override && override.sourceParam === paramRaw ? override.category : paramCategory;
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const titleId = useId();
-
-  useEffect(() => {
-    const nextParam = searchParams.get("category") ?? "all";
-    if (VALID_CATEGORIES.has(nextParam)) {
-      setSelectedCategory(nextParam as "all" | PortfolioCategory);
-      setActiveIndex(null);
-    }
-  }, [searchParams]);
 
   const filtered = useMemo(() => {
     if (selectedCategory === "all") return portfolioItems;
@@ -104,7 +101,7 @@ export function PortfolioGrid() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => {
-                    setSelectedCategory(category.id);
+                    setOverride({ sourceParam: paramRaw, category: category.id });
                     setActiveIndex(null);
                   }}
                   className={cn(
@@ -215,13 +212,13 @@ export function PortfolioGrid() {
               </button>
             </div>
 
-            <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-ink/60">
+            <div className="relative h-[56svh] w-full overflow-hidden bg-ink/70">
               <Image
                 src={activeItem.src}
                 alt={activeItem.alt}
-                width={activeItem.width}
-                height={activeItem.height}
-                className="max-h-[62svh] w-auto max-w-full object-contain"
+                fill
+                sizes="90vw"
+                className="object-contain p-2"
               />
             </div>
 

@@ -55,11 +55,11 @@ export function Hero() {
         {/* Warm obsidian-and-amber editorial scrims for rich contrast */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/25"
+          className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/45 to-ink/10"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/40"
+          className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-ink/25"
         />
       </div>
 

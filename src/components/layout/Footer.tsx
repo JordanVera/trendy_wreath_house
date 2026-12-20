@@ -10,8 +10,8 @@ function telHref(display: string) {
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-gold/20 bg-charcoal text-ivory">
-      <div className="relative z-10 mx-auto grid max-w-[1600px] gap-12 px-6 py-20 md:grid-cols-12 lg:px-12">
-        <div className="md:col-span-4">
+      <div className="relative z-10 mx-auto grid max-w-[1600px] gap-12 px-6 py-20 md:grid-cols-2 lg:grid-cols-12 lg:px-12">
+        <div className="lg:col-span-4">
           <Link href="/" className="inline-flex items-center gap-4">
             <Image
               src="/images/brand/logo.png"
@@ -38,7 +38,7 @@ export function Footer() {
           </div>
         </div>
 
-        <nav aria-label="Footer navigation" className="flex flex-col gap-3 md:col-span-2">
+        <nav aria-label="Footer navigation" className="flex flex-col gap-3 lg:col-span-2">
           <p className="text-[0.68rem] tracking-[0.24em] text-gold uppercase">Explore</p>
           <div className="mt-2 flex flex-col gap-3">
             {navigation.map((item) => (
@@ -52,7 +52,7 @@ export function Footer() {
           </div>
         </nav>
 
-        <div className="flex flex-col gap-3 md:col-span-3">
+        <div className="flex flex-col gap-3 lg:col-span-3">
           <p className="text-[0.68rem] tracking-[0.24em] text-gold uppercase">Services</p>
           <div className="mt-2 flex flex-col gap-3">
             {servicePillars.map((pillar) => (
@@ -67,11 +67,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 text-sm md:col-span-3">
+        <div className="flex flex-col gap-5 text-sm lg:col-span-3">
           <p className="text-[0.68rem] tracking-[0.24em] text-gold uppercase">Direct Studio Contact</p>
           <div>
             <p className="text-xs tracking-[0.16em] text-muted uppercase">Email</p>
-            <a href={`mailto:${contact.email}`} className="nav-link mt-1 inline-flex">
+            <a
+              href={`mailto:${contact.email}`}
+              className="mt-1 inline-flex break-all text-xs tracking-[0.08em] text-ivory transition-colors hover:text-champagne"
+            >
               {contact.email}
             </a>
           </div>

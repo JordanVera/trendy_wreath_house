@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { contact } from "@/data/site-content";
 import { cn } from "@/lib/utils";
@@ -38,10 +38,19 @@ const VALID_SERVICES = new Set<string>(PROJECT_OPTIONS.map((option) => option.id
 
 export function ConsultationForm() {
   const searchParams = useSearchParams();
-  const initialService = searchParams.get("service") ?? "residential";
+  const serviceParam = searchParams.get("service") ?? "";
+  const defaultProjectType = VALID_SERVICES.has(serviceParam) ? serviceParam : "residential";
 
-  const [values, setValues] = useState<FormState>({
-    projectType: VALID_SERVICES.has(initialService) ? initialService : "residential",
+  const [projectOverride, setProjectOverride] = useState<{
+    sourceParam: string;
+    value: string;
+  } | null>(null);
+  const selectedProjectType =
+    projectOverride && projectOverride.sourceParam === serviceParam
+      ? projectOverride.value
+      : defaultProjectType;
+
+  const [values, setValues] = useState<Omit<FormState, "projectType">>({
     season: "Holiday & Winter",
     name: "",
     email: "",
@@ -56,13 +65,6 @@ export function ConsultationForm() {
   const [submitted, setSubmitted] = useState<{ delivered: boolean; projectLabel: string } | null>(
     null,
   );
-
-  useEffect(() => {
-    const param = searchParams.get("service");
-    if (param && VALID_SERVICES.has(param)) {
-      setValues((current) => ({ ...current, projectType: param }));
-    }
-  }, [searchParams]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -85,7 +87,7 @@ export function ConsultationForm() {
       const response = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, projectType: selectedProjectType }),
       });
       const data = (await response.json()) as {
         ok?: boolean;
@@ -101,7 +103,7 @@ export function ConsultationForm() {
       }
 
       const projectLabel =
-        PROJECT_OPTIONS.find((item) => item.id === values.projectType)?.label ?? "Consultation";
+        PROJECT_OPTIONS.find((item) => item.id === selectedProjectType)?.label ?? "Consultation";
       setSubmitted({ delivered: Boolean(data.delivered), projectLabel });
     } catch {
       setServerError("Unable to reach the studio right now. Please call or email us directly.");
@@ -175,13 +177,13 @@ export function ConsultationForm() {
         <p className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">Project Type</p>
         <div className="mt-3 flex flex-wrap gap-2.5">
           {PROJECT_OPTIONS.map((option) => {
-            const selected = values.projectType === option.id;
+            const selected = selectedProjectType === option.id;
             return (
               <button
                 key={option.id}
                 type="button"
                 aria-pressed={selected}
-                onClick={() => setValues((current) => ({ ...current, projectType: option.id }))}
+                onClick={() => setProjectOverride({ sourceParam: serviceParam, value: option.id })}
                 className={cn(
                   "min-h-10 border px-4 text-xs tracking-[0.16em] uppercase transition-colors",
                   selected

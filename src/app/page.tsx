@@ -1,12 +1,12 @@
-import { CapabilitiesBand } from "@/components/home/CapabilitiesBand";
-import { ConsultationBand } from "@/components/home/ConsultationBand";
-import { FeaturedPortfolio } from "@/components/home/FeaturedPortfolio";
-import { Hero } from "@/components/home/Hero";
-import { ProcessSection } from "@/components/home/ProcessSection";
-import { SpacesShowcase } from "@/components/home/SpacesShowcase";
-import { StudioTeaser } from "@/components/home/StudioTeaser";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { CapabilitiesBand } from '@/components/home/CapabilitiesBand';
+import { ConsultationBand } from '@/components/home/ConsultationBand';
+import { FeaturedPortfolio } from '@/components/home/FeaturedPortfolio';
+import { Hero } from '@/components/home/Hero';
+import { ProcessSection } from '@/components/home/ProcessSection';
+import { SpacesShowcase } from '@/components/home/SpacesShowcase';
+import { StudioTeaser } from '@/components/home/StudioTeaser';
+import { Footer } from '@/components/layout/Footer';
+import { Navbar } from '@/components/layout/Navbar';
 
 export default function Home() {
   return (

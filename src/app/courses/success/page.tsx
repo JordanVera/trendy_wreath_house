@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { CheckCircle2 } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { loadCheckoutConfirmation } from "@/lib/course-checkout";
 
 export const metadata: Metadata = {
-  title: "Enrollment confirmed",
+  title: "Enrollment Confirmed",
   robots: { index: false, follow: false },
 };
 
@@ -18,7 +19,7 @@ export default function CourseSuccessPage({
   return (
     <>
       <Navbar />
-      <main className="bg-ink px-6 pt-36 pb-24 text-ivory lg:px-12">
+      <main className="min-h-[75svh] bg-ink px-6 pt-40 pb-24 text-ivory lg:px-12">
         <Suspense fallback={<Confirmation title={null} paid={false} pending />}>
           <Confirmed searchParams={searchParams} />
         </Suspense>
@@ -37,7 +38,13 @@ async function Confirmed({
   const sessionId = params.session_id;
   const id = Array.isArray(sessionId) ? sessionId[0] : sessionId;
   const confirmation = id ? await loadCheckoutConfirmation(id) : null;
-  return <Confirmation title={confirmation?.title ?? null} paid={confirmation?.paid ?? false} pending={false} />;
+  return (
+    <Confirmation
+      title={confirmation?.title ?? null}
+      paid={confirmation?.paid ?? false}
+      pending={false}
+    />
+  );
 }
 
 function Confirmation({
@@ -49,21 +56,31 @@ function Confirmation({
   paid: boolean;
   pending: boolean;
 }) {
-  const heading = pending ? "Confirming enrollment" : paid ? "Your place is confirmed." : "Payment is still clearing.";
+  const heading = pending
+    ? "Confirming enrollment..."
+    : paid
+      ? "Your place is confirmed."
+      : "Payment is still clearing.";
   const body = pending
-    ? "Stripe is confirming this checkout."
+    ? "Stripe is confirming your checkout session."
     : paid && title
-      ? `${title} is paid. A receipt is on its way from Stripe, and the studio sends access to the email you entered.`
-      : "If you finished checkout, the receipt from Stripe is the record. Access follows once the payment clears. You do not need to pay again.";
+      ? `${title} is paid. A receipt is on its way from Stripe, and studio access will be sent to the email address you entered at checkout.`
+      : "If you completed checkout, your Stripe receipt is your confirmation. Access follows automatically once payment clears — you do not need to pay again.";
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <p className="eyebrow">Enrollment</p>
-      <h1 className="mt-6 font-serif text-[clamp(3.2rem,6vw,5.6rem)] leading-[0.92] tracking-[-0.03em]">{heading}</h1>
-      <p className="mt-8 max-w-md text-base leading-relaxed text-muted md:text-lg">{body}</p>
-      <Link href="/courses" className="nav-link mt-10 inline-flex min-h-11 items-center">
-        Back to courses
-      </Link>
+    <div className="mx-auto max-w-3xl border border-gold/25 bg-charcoal p-8 md:p-14">
+      {paid ? <CheckCircle2 className="h-9 w-9 text-gold" /> : null}
+      <p className="mt-5 eyebrow">Online Courses · Enrollment</p>
+      <h1 className="display-page mt-4 text-ivory">{heading}</h1>
+      <p className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">{body}</p>
+      <div className="mt-10 flex flex-wrap gap-4">
+        <Link href="/courses" className="btn-gold">
+          Back to Courses
+        </Link>
+        <Link href="/" className="btn-outline">
+          Return Home
+        </Link>
+      </div>
     </div>
   );
 }
