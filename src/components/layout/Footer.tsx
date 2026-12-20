@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { contact, navigation, policies, site } from '@/data/site-content';
 
 function telHref(display: string) {
@@ -24,15 +25,18 @@ export function Footer() {
         </div>
         <nav aria-label="Footer" className="flex flex-col gap-3 md:col-span-3">
           {navigation.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link w-fit">
+            <Link key={item.href} href={item.href} className="nav-link w-fit">
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="flex flex-col gap-5 text-sm md:col-span-4">
           <p>
             <span className="text-muted">Email</span>
-            <a href={`mailto:${contact.email}`} className="nav-link mt-1 inline-flex">
+            <a
+              href={`mailto:${contact.email}`}
+              className="nav-link mt-1 inline-flex"
+            >
               {contact.email}
             </a>
           </p>
@@ -48,13 +52,23 @@ export function Footer() {
           </div>
           <p>
             <span className="text-muted">Instagram</span>
-            <a href={contact.instagram} className="nav-link mt-1 inline-flex" target="_blank" rel="noreferrer">
+            <a
+              href={contact.instagram}
+              className="nav-link mt-1 inline-flex"
+              target="_blank"
+              rel="noreferrer"
+            >
               {contact.instagramHandle}
             </a>
           </p>
           <p>
             <span className="text-muted">Facebook</span>
-            <a href={contact.facebook} className="nav-link mt-1 inline-flex" target="_blank" rel="noreferrer">
+            <a
+              href={contact.facebook}
+              className="nav-link mt-1 inline-flex"
+              target="_blank"
+              rel="noreferrer"
+            >
               The Trendy Wreath House
             </a>
           </p>

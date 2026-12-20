@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { navigation, site } from '@/data/site-content';
 import { cn } from '@/lib/utils';
@@ -63,7 +64,7 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto flex h-[var(--header-height)] max-w-[1680px] items-center justify-between px-6 lg:px-12">
-        <a href="#home" className="block shrink-0">
+        <Link href="/" className="block shrink-0">
           <Image
             src="/images/brand/logo.png"
             alt={site.name}
@@ -72,21 +73,21 @@ export function Navbar() {
             priority
             className="h-20 w-20 object-contain"
           />
-        </a>
+        </Link>
         <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
           {navigation.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">
+            <Link key={item.href} href={item.href} className="nav-link">
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="flex items-center gap-4">
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="hidden min-h-11 items-center border border-gold/70 px-4 text-[0.68rem] tracking-[0.22em] text-ivory uppercase transition-colors duration-300 hover:bg-gold hover:text-ink sm:inline-flex"
           >
             Inquire
-          </a>
+          </Link>
           <button
             ref={menuButtonRef}
             type="button"
@@ -126,7 +127,7 @@ export function Navbar() {
           </div>
           <nav aria-label="Mobile" className="mt-16 flex flex-col gap-5">
             {navigation.map((item, index) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
@@ -136,16 +137,16 @@ export function Navbar() {
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             onClick={() => setOpen(false)}
             className="mt-auto mb-12 inline-flex min-h-11 w-fit items-center border border-gold/70 px-6 text-[0.72rem] tracking-[0.22em] uppercase"
           >
             Inquire
-          </a>
+          </Link>
         </div>
       ) : null}
     </header>

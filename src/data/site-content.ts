@@ -8,12 +8,13 @@ export const site = {
 } as const;
 
 export const navigation = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Collections", href: "#collections" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "How It Works", href: "#process" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Collections", href: "/#collections" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "How It Works", href: "/#process" },
+  { label: "Courses", href: "/courses" },
+  { label: "Contact", href: "/#contact" },
 ] as const;
 
 export const hero = {
