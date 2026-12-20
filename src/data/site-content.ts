@@ -23,25 +23,29 @@ export const heroSlides = [
     src: '/images/portfolio/img-0986.webp',
     alt: 'Bay-window salon transformed with a bespoke champagne tree, fireplace mantel garland, and chandelier warmth',
     label: 'Residential Installation · Full Salon & Mantel',
-    objectPosition: 'center 42%',
+    objectPosition: '50% 42%',
+    mobileObjectPosition: '44% 38%',
   },
   {
     src: '/images/portfolio/img-0975.webp',
     alt: 'Luxury hospitality suite styled with an obsidian velvet and antique gold headboard garland and wreath',
     label: 'Hospitality & Suite Styling · Noir & Gold',
-    objectPosition: 'center center',
+    objectPosition: '48% 36%',
+    mobileObjectPosition: '34% 38%',
   },
   {
     src: '/images/portfolio/img-2015-1.webp',
     alt: 'Commercial storefront installation with full archway evergreen garland, custom planters, and door swag',
     label: 'Commercial Installation · Storefront & Entry',
-    objectPosition: 'center 56%',
+    objectPosition: '50% 60%',
+    mobileObjectPosition: '50% 58%',
   },
   {
     src: '/images/portfolio/img-1680.webp',
     alt: 'Sweeping wrought-iron staircase draped end-to-end in magnolia, pinecone, and brocade ribbon garland',
     label: 'Residential Architecture · Grand Staircase',
-    objectPosition: 'center 48%',
+    objectPosition: '50% 52%',
+    mobileObjectPosition: '48% 50%',
   },
 ] as const;
 
