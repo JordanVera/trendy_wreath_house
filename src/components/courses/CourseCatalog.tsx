@@ -1,83 +1,148 @@
 import Image from "next/image";
-import { loadCourseOffers, type CourseOffer } from "@/lib/course-checkout";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { EnrollForm } from "@/components/courses/EnrollForm";
+import { loadCourseOffers, type CourseOffer } from "@/lib/course-checkout";
 
 export async function CourseCatalog({ canceledId }: { canceledId?: string }) {
-  const offers = await loadCourseOffers();
-  const academy = offers.find((offer) => offer.featured);
-  const lessons = offers.filter((offer) => !offer.featured);
-  const connected = offers.some((offer) => offer.purchasable);
+  const { status, offers } = await loadCourseOffers();
+  const featured = offers.find((offer) => offer.featured);
+  const lessons = featured ? offers.filter((offer) => offer.id !== featured.id) : offers;
   const canceled = offers.find((offer) => offer.id === canceledId);
+
+  if (status !== "connected" || offers.length === 0) {
+    return (
+      <section className="bg-ink py-20 text-ivory lg:py-28">
+        <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
+          <div className="grid items-center gap-12 border border-gold/25 bg-charcoal p-8 md:p-14 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="eyebrow">
+                {status === "error" ? "Temporary Sync Issue" : "Live Stripe Catalog"}
+              </p>
+              <h2 className="display-page mt-4 text-ivory">
+                {status === "error"
+                  ? "Unable to reach the course catalog right now."
+                  : "Online courses & The Academy."}
+              </h2>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
+                {status === "error"
+                  ? "Please refresh in a moment or reach out to the studio directly if you need help enrolling."
+                  : "Our online lessons and Academy membership sync directly from Stripe as new seasonal classes are published. Connect your Stripe account or reach out below to join the next release."}
+              </p>
+              <div className="mt-9 flex flex-wrap gap-4">
+                <Link href="/contact?service=general" className="btn-gold">
+                  Inquire About Courses
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link href="/portfolio" className="btn-outline">
+                  Explore Studio Work
+                </Link>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[4/4.5] overflow-hidden border border-gold/20 bg-espresso">
+                <Image
+                  src="/images/portfolio/img-0994.webp"
+                  alt="Detailed studio ribbon and gilded magnolia work from The Trendy Wreath House"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <>
       {canceled ? (
-        <p className="mx-auto max-w-[1680px] px-6 pt-10 text-sm text-champagne lg:px-12" role="status">
-          Checkout for {canceled.title} was closed before payment. Nothing was charged.
-        </p>
-      ) : null}
-      {academy ? <Academy offer={academy} /> : null}
-      <section id="lessons" className="bg-ink py-24 text-ivory md:py-32">
-        <div className="mx-auto max-w-[1680px] px-6 lg:px-12">
-          <p className="eyebrow">Studio lessons</p>
-          <h2 className="mt-5 max-w-xl font-serif text-[clamp(3rem,5.5vw,5.6rem)] leading-[0.92] tracking-[-0.03em]">
-            One design,
-            <span className="block italic text-champagne">taught all the way through.</span>
-          </h2>
-          <ul className="mt-16 grid gap-x-8 gap-y-16 md:grid-cols-2 xl:grid-cols-3">
-            {lessons.map((lesson) => (
-              <li key={lesson.id}>
-                <Lesson offer={lesson} />
-              </li>
-            ))}
-          </ul>
-          {connected ? null : (
-            <p className="mt-16 max-w-lg text-sm leading-relaxed text-muted">
-              Enrollment opens shortly. The lessons above are what the studio teaches online.
-            </p>
-          )}
+        <div className="bg-espresso border-b border-gold/25">
+          <p
+            className="mx-auto max-w-[1600px] px-6 py-4 text-sm text-champagne lg:px-12"
+            role="status"
+          >
+            Checkout for <span className="font-medium text-ivory">{canceled.title}</span> was closed
+            before payment. Nothing was charged.
+          </p>
         </div>
-      </section>
+      ) : null}
+
+      {featured ? <FeaturedCourse offer={featured} /> : null}
+
+      {lessons.length > 0 ? (
+        <section id="lessons" className="bg-ink py-24 text-ivory lg:py-32">
+          <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="eyebrow">Available Online</p>
+                <h2 className="display-page mt-4 max-w-2xl text-ivory">
+                  Studio lessons &amp;
+                  <span className="mt-1 block italic text-champagne">signature techniques.</span>
+                </h2>
+              </div>
+              <p className="text-xs tracking-[0.2em] text-muted uppercase">
+                {lessons.length} {lessons.length === 1 ? "course" : "courses"} live via Stripe
+              </p>
+            </div>
+
+            <ul className="mt-14 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+              {lessons.map((lesson) => (
+                <li key={lesson.id}>
+                  <CourseCard offer={lesson} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }
 
-function Academy({ offer }: { offer: CourseOffer }) {
+function FeaturedCourse({ offer }: { offer: CourseOffer }) {
   return (
-    <section id="academy" className="bg-ivory text-ink">
-      <div className="mx-auto grid max-w-[1680px] items-center gap-14 px-6 py-24 lg:grid-cols-12 lg:px-12 lg:py-32">
-        <div className="relative aspect-[4/5] overflow-hidden bg-[#ebe4d6] lg:col-span-5">
+    <section id="featured-course" className="bg-alabaster text-ink">
+      <div className="mx-auto grid max-w-[1600px] items-center gap-12 px-6 py-20 lg:grid-cols-12 lg:gap-16 lg:px-12 lg:py-28">
+        <div className="relative aspect-[4/4.6] overflow-hidden border border-ink/15 bg-ink/10 lg:col-span-5">
           <Image
             src={offer.image}
             alt={offer.alt}
             fill
-            sizes="(max-width: 1024px) 100vw, 40vw"
+            sizes="(max-width: 1024px) 100vw, 42vw"
             className="object-cover"
-            style={{ objectPosition: offer.objectPosition }}
           />
         </div>
-        <div className="lg:col-span-6 lg:col-start-7">
-          <p className="eyebrow">The online studio</p>
-          <h2 className="mt-5 font-serif text-[clamp(3.2rem,5.6vw,5.8rem)] leading-[0.92] tracking-[-0.03em]">
-            {offer.title}
-          </h2>
-          <p className="mt-8 max-w-md text-base leading-relaxed text-ink/75 md:text-lg">{offer.summary}</p>
-          <ul className="mt-8 flex max-w-md flex-col gap-3 border-t border-gold/40 pt-8">
-            {offer.details.map((detail) => (
-              <li key={detail} className="text-sm leading-relaxed text-ink/80">
-                {detail}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+        <div className="lg:col-span-7">
+          <p className="text-[0.72rem] font-medium tracking-[0.26em] text-[#8a6f39] uppercase">
+            Featured · {offer.kicker}
+          </p>
+          <h2 className="display-page mt-4 text-ink">{offer.title}</h2>
+          {offer.summary ? (
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/75 md:text-lg">
+              {offer.summary}
+            </p>
+          ) : null}
+          {offer.details.length > 0 ? (
+            <ul className="mt-8 flex max-w-xl flex-col gap-3 border-t border-ink/15 pt-7 text-sm text-ink/80 md:text-base">
+              {offer.details.map((detail) => (
+                <li key={detail} className="flex items-start gap-3">
+                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#9b7d42]" />
+                  <span>{detail}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <div className="mt-10 flex flex-wrap items-center gap-6">
             <EnrollForm
-              courseId={offer.id}
-              purchasable={offer.purchasable}
-              label={offer.priceLabel ? `Enroll · ${offer.priceLabel}` : "Enroll"}
+              productId={offer.id}
+              label={`Enroll · ${offer.priceLabel}`}
               tone="light"
             />
             {offer.duration ? (
-              <p className="text-[0.68rem] tracking-[0.18em] text-ink/50 uppercase">{offer.duration}</p>
+              <p className="text-xs tracking-[0.2em] text-ink/60 uppercase">{offer.duration}</p>
             ) : null}
           </div>
         </div>
@@ -86,28 +151,47 @@ function Academy({ offer }: { offer: CourseOffer }) {
   );
 }
 
-function Lesson({ offer }: { offer: CourseOffer }) {
+function CourseCard({ offer }: { offer: CourseOffer }) {
   return (
-    <article className="flex h-full flex-col">
-      <div className="image-mask relative aspect-[4/5] overflow-hidden bg-charcoal">
+    <article className="flex h-full flex-col border border-gold/20 bg-charcoal transition-colors hover:border-gold/45">
+      <div className="image-mask relative aspect-[4/4.5] overflow-hidden bg-espresso">
         <Image
           src={offer.image}
           alt={offer.alt}
           fill
-          sizes="(max-width: 768px) 100vw, 30vw"
+          sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover"
-          style={{ objectPosition: offer.objectPosition }}
         />
       </div>
-      <p className="mt-5 text-[0.68rem] tracking-[0.18em] text-gold uppercase">{offer.kicker}</p>
-      <h3 className="mt-2 font-serif text-4xl leading-none">{offer.title}</h3>
-      <p className="mt-4 max-w-sm flex-1 text-sm leading-relaxed text-muted">{offer.summary}</p>
-      <div className="mt-6 flex flex-col items-start gap-3">
-        {offer.priceLabel ? <p className="font-serif text-2xl text-champagne">{offer.priceLabel}</p> : null}
-        {offer.duration ? (
-          <p className="text-[0.68rem] tracking-[0.18em] text-muted uppercase">{offer.duration}</p>
+      <div className="flex flex-1 flex-col p-7">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[0.66rem] tracking-[0.22em] text-gold uppercase">{offer.kicker}</p>
+          {offer.duration ? (
+            <p className="text-[0.66rem] tracking-[0.18em] text-muted uppercase">
+              {offer.duration}
+            </p>
+          ) : null}
+        </div>
+        <h3 className="mt-3 font-serif text-3xl leading-tight text-ivory">{offer.title}</h3>
+        {offer.summary ? (
+          <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">{offer.summary}</p>
+        ) : (
+          <div className="flex-1" />
+        )}
+        {offer.details.length > 0 ? (
+          <ul className="mt-5 flex flex-col gap-2 border-t border-gold/15 pt-5 text-xs text-ivory/75">
+            {offer.details.map((detail) => (
+              <li key={detail} className="flex items-center gap-2.5">
+                <span aria-hidden="true" className="h-1 w-1 shrink-0 bg-gold" />
+                <span>{detail}</span>
+              </li>
+            ))}
+          </ul>
         ) : null}
-        <EnrollForm courseId={offer.id} purchasable={offer.purchasable} label="Enroll" />
+        <div className="mt-7 flex items-center justify-between gap-4 border-t border-gold/15 pt-6">
+          <p className="font-serif text-2xl text-champagne">{offer.priceLabel}</p>
+          <EnrollForm productId={offer.id} label="Enroll" />
+        </div>
       </div>
     </article>
   );

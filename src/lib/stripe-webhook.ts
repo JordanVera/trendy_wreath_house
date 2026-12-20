@@ -1,6 +1,10 @@
 import type Stripe from "stripe";
-import { courseById, courseByPriceId, type Course } from "@/data/courses";
-import { coursesForSession, recordCourseAccess, sessionEmail, type AccessAction } from "@/lib/course-checkout";
+import {
+  productsForSession,
+  recordCourseAccess,
+  sessionEmail,
+  type AccessAction,
+} from "@/lib/course-checkout";
 import { getStripe } from "@/lib/stripe";
 
 export async function handleStripeEvent(event: Stripe.Event) {
@@ -50,7 +54,11 @@ export async function handleStripeEvent(event: Stripe.Event) {
       return;
     }
     case "radar.early_fraud_warning.created": {
-      await applyCharge(await resolveCharge(event.data.object.charge), "revoke", "early_fraud_warning");
+      await applyCharge(
+        await resolveCharge(event.data.object.charge),
+        "revoke",
+        "early_fraud_warning",
+      );
       return;
     }
     default:
@@ -58,42 +66,75 @@ export async function handleStripeEvent(event: Stripe.Event) {
   }
 }
 
-async function applySession(session: Stripe.Checkout.Session, action: AccessAction, reason: string) {
-  const matched = await coursesForSession(session);
+async function applySession(
+  session: Stripe.Checkout.Session,
+  action: AccessAction,
+  reason: string,
+) {
+  const matched = await productsForSession(session);
   const email = sessionEmail(session);
-  for (const course of matched) {
-    recordCourseAccess({ action, courseId: course.id, email, stripeId: session.id, reason });
+  for (const item of matched) {
+    recordCourseAccess({
+      action,
+      productId: item.productId,
+      productName: item.productName,
+      email,
+      stripeId: session.id,
+      reason,
+    });
   }
 }
 
 async function applyInvoice(invoice: Stripe.Invoice, action: AccessAction, reason: string) {
   const email = invoice.customer_email;
-  const matched = coursesFromInvoice(invoice);
-  for (const course of matched) {
-    recordCourseAccess({ action, courseId: course.id, email, stripeId: invoice.id, reason });
+  const seen = new Set<string>();
+  for (const line of invoice.lines.data) {
+    const product = line.pricing?.price_details?.product;
+    const productId = typeof product === "string" ? product : undefined;
+    if (!productId || seen.has(productId)) continue;
+    seen.add(productId);
+    recordCourseAccess({
+      action,
+      productId,
+      productName: line.description ?? null,
+      email,
+      stripeId: invoice.id,
+      reason,
+    });
   }
 }
 
-function coursesFromInvoice(invoice: Stripe.Invoice): Course[] {
-  const matched = invoice.lines.data
-    .map((line) => {
-      const price = line.pricing?.price_details?.price;
-      const priceId = typeof price === "string" ? price : price?.id;
-      return courseByPriceId(priceId);
-    })
-    .filter((course): course is Course => Boolean(course));
-  return uniqueCourses(matched);
-}
-
-async function applySubscription(subscription: Stripe.Subscription, action: AccessAction, reason: string) {
+async function applySubscription(
+  subscription: Stripe.Subscription,
+  action: AccessAction,
+  reason: string,
+) {
   const email = await customerEmail(subscription.customer);
-  const matched = subscription.items.data
-    .map((item) => courseByPriceId(item.price.id))
-    .filter((course): course is Course => Boolean(course));
-  const fallback = courseById(subscription.metadata?.courseId);
-  const courses = matched.length > 0 ? uniqueCourses(matched) : fallback ? [fallback] : [];
-  for (const course of courses) {
-    recordCourseAccess({ action, courseId: course.id, email, stripeId: subscription.id, reason });
+  const seen = new Set<string>();
+  for (const item of subscription.items.data) {
+    const product = item.price.product;
+    const productId = typeof product === "string" ? product : product.id;
+    if (!productId || seen.has(productId)) continue;
+    seen.add(productId);
+    recordCourseAccess({
+      action,
+      productId,
+      productName: subscription.metadata?.productName ?? null,
+      email,
+      stripeId: subscription.id,
+      reason,
+    });
+  }
+
+  if (seen.size === 0 && subscription.metadata?.productId) {
+    recordCourseAccess({
+      action,
+      productId: subscription.metadata.productId,
+      productName: subscription.metadata.productName ?? null,
+      email,
+      stripeId: subscription.id,
+      reason,
+    });
   }
 }
 
@@ -102,10 +143,14 @@ async function applyCharge(charge: Stripe.Charge | null, action: AccessAction, r
   const stripe = getStripe();
   if (!stripe) return;
   const email = charge.billing_details.email ?? charge.receipt_email;
-  const paymentIntentId = typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;
+  const paymentIntentId =
+    typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;
   if (!paymentIntentId) return;
 
-  const sessions = await stripe.checkout.sessions.list({ payment_intent: paymentIntentId, limit: 1 });
+  const sessions = await stripe.checkout.sessions.list({
+    payment_intent: paymentIntentId,
+    limit: 1,
+  });
   const session = sessions.data[0];
   if (session) {
     await applySession(session, action, reason);
@@ -113,9 +158,16 @@ async function applyCharge(charge: Stripe.Charge | null, action: AccessAction, r
   }
 
   const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
-  const course = courseById(paymentIntent.metadata?.courseId);
-  if (!course) return;
-  recordCourseAccess({ action, courseId: course.id, email, stripeId: charge.id, reason });
+  const productId = paymentIntent.metadata?.productId;
+  if (!productId) return;
+  recordCourseAccess({
+    action,
+    productId,
+    productName: paymentIntent.metadata?.productName ?? null,
+    email,
+    stripeId: charge.id,
+    reason,
+  });
 }
 
 async function resolveCharge(charge: string | Stripe.Charge | null): Promise<Stripe.Charge | null> {
@@ -126,7 +178,9 @@ async function resolveCharge(charge: string | Stripe.Charge | null): Promise<Str
   return stripe.charges.retrieve(charge);
 }
 
-async function customerEmail(customer: string | Stripe.Customer | Stripe.DeletedCustomer) {
+async function customerEmail(
+  customer: string | Stripe.Customer | Stripe.DeletedCustomer,
+) {
   if (typeof customer !== "string") {
     return customer.deleted ? null : customer.email;
   }
@@ -134,8 +188,4 @@ async function customerEmail(customer: string | Stripe.Customer | Stripe.Deleted
   if (!stripe) return null;
   const record = await stripe.customers.retrieve(customer);
   return record.deleted ? null : record.email;
-}
-
-function uniqueCourses(list: Course[]) {
-  return [...new Map(list.map((course) => [course.id, course])).values()];
 }

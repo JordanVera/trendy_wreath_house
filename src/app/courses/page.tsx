@@ -6,9 +6,9 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 
 export const metadata: Metadata = {
-  title: "Online courses",
+  title: "Online Courses",
   description:
-    "Online wreath lessons and The Academy from The Trendy Wreath House. Study at your own table and enroll through Stripe.",
+    "Online seasonal décor lessons and The Academy from The Trendy Wreath House, synced live with Stripe checkout.",
 };
 
 export default function CoursesPage({
@@ -26,54 +26,65 @@ export default function CoursesPage({
       </a>
       <Navbar />
       <main id="content">
-        <section className="relative overflow-hidden bg-ink text-ivory">
-          <div className="mx-auto flex min-h-[88svh] max-w-[1680px] flex-col justify-end px-6 pt-36 pb-16 lg:px-12 lg:pb-24">
-            <p className="hero-rise eyebrow">Online study</p>
-            <h1 className="hero-rise display mt-6 max-w-4xl text-ivory">
-              Learn the hand
+        <section className="border-b border-gold/20 bg-charcoal pt-36 pb-20 text-ivory lg:pt-44 lg:pb-24">
+          <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
+            <p className="hero-rise eyebrow">Online Study &amp; The Academy</p>
+            <h1 className="hero-rise-delay-1 display mt-5 max-w-4xl text-ivory">
+              Learn the craft
               <span className="mt-1 block italic text-champagne">of the house.</span>
             </h1>
-            <p className="hero-rise mt-8 max-w-md text-base leading-relaxed text-muted md:text-lg">
-              Wreaths, arrangements, and the embellishments that finish them — taught online, at your own table.
+            <p className="hero-rise-delay-2 mt-7 max-w-2xl text-base leading-relaxed text-ivory/80 md:text-lg">
+              Step-by-step seasonal design tutorials, custom embellishments, and ongoing membership
+              study — updated live as new lessons launch and enrolled securely through Stripe.
             </p>
-            <div className="hero-rise mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-              <a
-                href="#academy"
-                className="inline-flex min-h-11 items-center border border-gold/80 px-7 text-[0.72rem] tracking-[0.22em] text-ivory uppercase transition-colors duration-300 hover:bg-gold hover:text-ink"
-              >
-                The Academy
-              </a>
-              <a href="#lessons" className="nav-link inline-flex min-h-11 items-center">
-                Studio lessons
-              </a>
-            </div>
           </div>
         </section>
+
         <Suspense fallback={<CatalogFallback />}>
           <Catalog searchParams={searchParams} />
         </Suspense>
-        <section className="bg-charcoal text-ivory">
-          <div className="mx-auto grid max-w-[1480px] gap-12 px-6 py-24 md:grid-cols-12 lg:px-12 lg:py-32">
+
+        <section className="border-t border-gold/20 bg-charcoal text-ivory">
+          <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-24 md:grid-cols-12 lg:px-12 lg:py-28">
             <div className="md:col-span-5">
-              <p className="eyebrow">Enrollment</p>
-              <h2 className="mt-5 font-serif text-[clamp(2.8rem,4.6vw,4.4rem)] leading-[0.92] tracking-[-0.03em]">
-                Three quiet steps.
+              <p className="eyebrow">How Enrollment Works</p>
+              <h2 className="display-page mt-4 text-ivory">
+                Simple, secure
+                <span className="mt-1 block italic text-champagne">from checkout to studio.</span>
               </h2>
             </div>
-            <ol className="flex flex-col gap-10 md:col-span-7">
-              <Step number="01" title="Choose the study" body="The Academy continues through the month. A studio lesson is one design, taught once." />
-              <Step number="02" title="Pay with Stripe" body="Checkout opens on Stripe, in the studio’s account. Cards and the other methods she already accepts are offered there." />
-              <Step number="03" title="Watch from home" body="When payment clears, the studio sends access to the email you enter at checkout. A receipt comes from Stripe." />
+            <ol className="flex flex-col gap-8 md:col-span-7">
+              <Step
+                number="01"
+                title="Choose your course or membership"
+                body="Join The Academy for ongoing monthly study, or enroll in individual step-by-step studio lessons."
+              />
+              <Step
+                number="02"
+                title="Complete checkout with Stripe"
+                body="Enrollment opens securely on Stripe Checkout with instant receipts and flexible payment methods."
+              />
+              <Step
+                number="03"
+                title="Receive your studio access"
+                body="Once payment clears, access instructions are delivered to the email address entered at checkout."
+              />
             </ol>
           </div>
         </section>
-        <section className="bg-ink text-ivory">
-          <div className="mx-auto max-w-[1680px] px-6 py-20 lg:px-12">
-            <p className="max-w-xl font-serif text-3xl leading-snug md:text-4xl">
-              In-person study is arranged with the studio. This page is for the courses you can begin online.
-            </p>
-            <Link href="/#contact" className="nav-link mt-8 inline-flex min-h-11 items-center">
-              Ask about a seat in the room
+
+        <section className="border-t border-gold/15 bg-ink text-ivory">
+          <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-6 px-6 py-16 md:flex-row md:items-center lg:px-12">
+            <div>
+              <p className="font-serif text-3xl text-ivory">
+                Looking for residential or commercial installations instead?
+              </p>
+              <p className="mt-2 text-sm text-muted">
+                Book a private consultation for your home, storefront, or seasonal calendar.
+              </p>
+            </div>
+            <Link href="/contact" className="btn-outline">
+              Book a Consultation
             </Link>
           </div>
         </section>
@@ -96,19 +107,23 @@ async function Catalog({
 
 function CatalogFallback() {
   return (
-    <div className="bg-ivory px-6 py-24 lg:px-12" aria-hidden="true">
-      <div className="mx-auto h-[70vh] max-w-[1680px] bg-[#ebe4d6]" />
+    <div className="bg-ink px-6 py-24 lg:px-12" aria-hidden="true">
+      <div className="mx-auto grid max-w-[1600px] gap-8 md:grid-cols-3">
+        {Array.from({ length: 3 }).map((_, index) => (
+          <div key={index} className="aspect-[4/5] bg-charcoal" />
+        ))}
+      </div>
     </div>
   );
 }
 
 function Step({ number, title, body }: { number: string; title: string; body: string }) {
   return (
-    <li className="grid gap-4 border-t border-gold/30 pt-8 sm:grid-cols-[5rem_1fr]">
+    <li className="grid gap-4 border-t border-gold/25 pt-7 sm:grid-cols-[4.5rem_1fr]">
       <span className="font-serif text-4xl text-gold">{number}</span>
       <div>
-        <h3 className="font-serif text-3xl leading-none">{title}</h3>
-        <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">{body}</p>
+        <h3 className="font-serif text-3xl leading-tight text-ivory">{title}</h3>
+        <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">{body}</p>
       </div>
     </li>
   );

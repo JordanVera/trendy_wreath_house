@@ -1,14 +1,12 @@
-import { AboutBrand } from '@/components/home/AboutBrand';
-import { BrandIntro } from '@/components/home/BrandIntro';
-import { Collections } from '@/components/home/Collections';
-import { Gallery } from '@/components/home/Gallery';
-import { Hero } from '@/components/home/Hero';
-import { HowItWorks } from '@/components/home/HowItWorks';
-import { Inquiry } from '@/components/home/Inquiry';
-import { SignatureExperience } from '@/components/home/SignatureExperience';
-import { Testimonials } from '@/components/home/Testimonials';
-import { Footer } from '@/components/layout/Footer';
-import { Navbar } from '@/components/layout/Navbar';
+import { CapabilitiesBand } from "@/components/home/CapabilitiesBand";
+import { ConsultationBand } from "@/components/home/ConsultationBand";
+import { FeaturedPortfolio } from "@/components/home/FeaturedPortfolio";
+import { Hero } from "@/components/home/Hero";
+import { ProcessSection } from "@/components/home/ProcessSection";
+import { SpacesShowcase } from "@/components/home/SpacesShowcase";
+import { StudioTeaser } from "@/components/home/StudioTeaser";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
 
 export default function Home() {
   return (
@@ -22,14 +20,12 @@ export default function Home() {
       <Navbar />
       <main id="content">
         <Hero />
-        <BrandIntro />
-        <Collections />
-        <SignatureExperience />
-        <HowItWorks />
-        <Gallery />
-        <AboutBrand />
-        <Testimonials />
-        <Inquiry />
+        <CapabilitiesBand />
+        <FeaturedPortfolio />
+        <SpacesShowcase />
+        <ProcessSection />
+        <StudioTeaser />
+        <ConsultationBand />
       </main>
       <Footer />
     </>
