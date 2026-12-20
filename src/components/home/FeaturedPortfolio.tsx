@@ -5,28 +5,22 @@ import { ImageReveal } from "@/components/motion/ImageReveal";
 import { portfolioItems } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
-const featuredIds = [
-  "champagne-bay-salon",
-  "verve-commercial-storefront",
-  "grand-wrought-iron-staircase",
-  "obsidian-suite-headboard",
-  "autumn-jeweled-tablescape",
-  "snowy-owl-double-doors",
+const featuredLayout = [
+  { id: "champagne-bay-salon", span: "md:col-span-7" },
+  { id: "verve-commercial-storefront", span: "md:col-span-5" },
+  { id: "grand-wrought-iron-staircase", span: "md:col-span-5" },
+  { id: "obsidian-suite-headboard", span: "md:col-span-7" },
+  { id: "autumn-jeweled-tablescape", span: "md:col-span-7" },
+  { id: "snowy-owl-double-doors", span: "md:col-span-5" },
 ] as const;
 
-const cardSpans = [
-  "md:col-span-7 md:aspect-[4/3]",
-  "md:col-span-5 md:aspect-[4/5]",
-  "md:col-span-5 md:aspect-[4/5]",
-  "md:col-span-7 md:aspect-[4/3]",
-  "md:col-span-7 md:aspect-[16/10]",
-  "md:col-span-5 md:aspect-[4/5]",
-];
-
 export function FeaturedPortfolio() {
-  const featured = featuredIds
-    .map((id) => portfolioItems.find((item) => item.id === id))
-    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+  const featured = featuredLayout
+    .map((entry) => {
+      const item = portfolioItems.find((candidate) => candidate.id === entry.id);
+      return item ? { item, span: entry.span } : null;
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 
   return (
     <section aria-labelledby="featured-work-heading" className="bg-ink py-24 text-ivory lg:py-32">
@@ -51,17 +45,12 @@ export function FeaturedPortfolio() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-12 lg:gap-8">
-          {featured.map((item, index) => (
-            <article key={item.id} className={cn("col-span-12", cardSpans[index]?.split(" ")[0])}>
-              <Link href={`/portfolio?category=${item.category}`} className="group block">
-                <ImageReveal>
-                  <div
-                    className={cn(
-                      "image-mask relative aspect-[4/5] w-full overflow-hidden border border-gold/15 bg-charcoal",
-                      cardSpans[index]?.split(" ")[1],
-                    )}
-                  >
+        <div className="mt-14 grid gap-6 md:grid-cols-12 lg:gap-7">
+          {featured.map(({ item, span }) => (
+            <article key={item.id} className={cn("col-span-12", span)}>
+              <Link href={`/portfolio?category=${item.category}`} className="group block h-full">
+                <ImageReveal className="h-full">
+                  <div className="image-mask relative aspect-[4/5] w-full overflow-hidden border border-gold/15 bg-charcoal md:aspect-auto md:h-[480px] lg:h-[540px] xl:h-[600px]">
                     <Image
                       src={item.src}
                       alt={item.alt}

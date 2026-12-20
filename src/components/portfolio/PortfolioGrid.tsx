@@ -125,7 +125,7 @@ export function PortfolioGrid() {
         </div>
 
         {/* Lookbook Grid */}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div className="mt-12 grid grid-flow-dense gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {filtered.map((item, index) => {
             const isLandscape = item.width > item.height;
             return (
@@ -141,12 +141,7 @@ export function PortfolioGrid() {
                   isLandscape && selectedCategory === "all" ? "sm:col-span-2 lg:col-span-2" : "",
                 )}
               >
-                <div
-                  className={cn(
-                    "relative w-full overflow-hidden bg-espresso",
-                    isLandscape && selectedCategory === "all" ? "aspect-[16/10]" : "aspect-[4/5]",
-                  )}
-                >
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-espresso sm:aspect-auto sm:h-[420px] lg:h-[460px] xl:h-[500px]">
                   <Image
                     src={item.src}
                     alt={item.alt}
