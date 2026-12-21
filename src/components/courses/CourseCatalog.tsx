@@ -6,7 +6,8 @@ import { loadCourseOffers, type CourseOffer } from "@/lib/course-checkout";
 
 export async function CourseCatalog({ canceledId }: { canceledId?: string }) {
   const { status, offers } = await loadCourseOffers();
-  const featured = offers.find((offer) => offer.featured);
+  const featured =
+    offers.find((offer) => offer.featured) ?? (offers.length === 1 ? offers[0] : undefined);
   const lessons = featured ? offers.filter((offer) => offer.id !== featured.id) : offers;
   const canceled = offers.find((offer) => offer.id === canceledId);
 
@@ -21,13 +22,13 @@ export async function CourseCatalog({ canceledId }: { canceledId?: string }) {
               </p>
               <h2 className="display-page mt-4 text-ivory">
                 {status === "error"
-                  ? "Unable to reach the course catalog right now."
-                  : "Online courses & The Academy."}
+                  ? "Unable to reach the Academy catalog right now."
+                  : "The Trendy Wreath Academy."}
               </h2>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
                 {status === "error"
                   ? "Please refresh in a moment or reach out to the studio directly if you need help enrolling."
-                  : "Our online lessons and Academy membership sync directly from Stripe as new seasonal classes are published. Connect your Stripe account or reach out below to join the next release."}
+                  : "Academy membership syncs live from Stripe. If enrollment is not open yet, reach out below and the studio will help you join."}
               </p>
               <div className="mt-9 flex flex-wrap gap-4">
                 <Link href="/contact?service=general" className="btn-gold">
@@ -138,7 +139,7 @@ function FeaturedCourse({ offer }: { offer: CourseOffer }) {
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <EnrollForm
               productId={offer.id}
-              label={`Enroll · ${offer.priceLabel}`}
+              label={`${offer.billing === "subscription" ? "Join" : "Enroll"} · ${offer.priceLabel}`}
               tone="light"
             />
             {offer.duration ? (

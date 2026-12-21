@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { Suspense } from "react";
-import { CourseCatalog } from "@/components/courses/CourseCatalog";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import { CourseCatalog } from '@/components/courses/CourseCatalog';
+import { Footer } from '@/components/layout/Footer';
+import { Navbar } from '@/components/layout/Navbar';
 
 export const metadata: Metadata = {
-  title: "Online Courses",
+  title: 'The Trendy Wreath Academy',
   description:
-    "Online seasonal décor lessons and The Academy from The Trendy Wreath House, synced live with Stripe checkout.",
+    'Monthly Academy membership from The Trendy Wreath House, with weekly tutorials, Q&A, and a private design community. Enroll securely through Stripe Checkout.',
 };
 
 export default function CoursesPage({
@@ -28,14 +28,17 @@ export default function CoursesPage({
       <main id="content">
         <section className="border-b border-gold/20 bg-charcoal pt-36 pb-20 text-ivory lg:pt-44 lg:pb-24">
           <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
-            <p className="hero-rise eyebrow">Online Study &amp; The Academy</p>
+            <p className="hero-rise eyebrow">The Trendy Wreath Academy</p>
             <h1 className="hero-rise-delay-1 display mt-5 max-w-4xl text-ivory">
               Learn the craft
-              <span className="mt-1 block italic text-champagne">of the house.</span>
+              <span className="mt-1 block italic text-champagne">
+                of the house.
+              </span>
             </h1>
             <p className="hero-rise-delay-2 mt-7 max-w-2xl text-base leading-relaxed text-ivory/80 md:text-lg">
-              Step-by-step seasonal design tutorials, custom embellishments, and ongoing membership
-              study — updated live as new lessons launch and enrolled securely through Stripe.
+              A monthly membership for makers and wreath designers — weekly
+              tutorials, live Q&amp;A, and a private studio community, enrolled
+              securely through Stripe Checkout.
             </p>
           </div>
         </section>
@@ -50,14 +53,16 @@ export default function CoursesPage({
               <p className="eyebrow">How Enrollment Works</p>
               <h2 className="display-page mt-4 text-ivory">
                 Simple, secure
-                <span className="mt-1 block italic text-champagne">from checkout to studio.</span>
+                <span className="mt-1 block italic text-champagne">
+                  from checkout to studio.
+                </span>
               </h2>
             </div>
             <ol className="flex flex-col gap-8 md:col-span-7">
               <Step
                 number="01"
-                title="Choose your course or membership"
-                body="Join The Academy for ongoing monthly study, or enroll in individual step-by-step studio lessons."
+                title="Join The Academy"
+                body="Review the live membership details and monthly price, then enroll when you are ready to begin."
               />
               <Step
                 number="02"
@@ -80,7 +85,8 @@ export default function CoursesPage({
                 Looking for residential or commercial installations instead?
               </p>
               <p className="mt-2 text-sm text-muted">
-                Book a private consultation for your home, storefront, or seasonal calendar.
+                Book a private consultation for your home, storefront, or
+                seasonal calendar.
               </p>
             </div>
             <Link href="/contact" className="btn-outline">
@@ -117,13 +123,25 @@ function CatalogFallback() {
   );
 }
 
-function Step({ number, title, body }: { number: string; title: string; body: string }) {
+function Step({
+  number,
+  title,
+  body,
+}: {
+  number: string;
+  title: string;
+  body: string;
+}) {
   return (
     <li className="grid gap-4 border-t border-gold/25 pt-7 sm:grid-cols-[4.5rem_1fr]">
       <span className="font-serif text-4xl text-gold">{number}</span>
       <div>
-        <h3 className="font-serif text-3xl leading-tight text-ivory">{title}</h3>
-        <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">{body}</p>
+        <h3 className="font-serif text-3xl leading-tight text-ivory">
+          {title}
+        </h3>
+        <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
+          {body}
+        </p>
       </div>
     </li>
   );
