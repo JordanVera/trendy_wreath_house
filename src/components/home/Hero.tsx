@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import Link from "next/link";
+import Image from 'next/image';
+import Link from 'next/link';
 import {
   type CSSProperties,
   type FocusEvent,
@@ -10,27 +10,27 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
-} from "react";
+} from 'react';
 import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
   Pause,
   Play,
-} from "lucide-react";
-import { hero, heroSlides } from "@/data/site-content";
-import { cn } from "@/lib/utils";
+} from 'lucide-react';
+import { hero, heroSlides } from '@/data/site-content';
+import { cn } from '@/lib/utils';
 
 const SLIDE_INTERVAL_MS = 7500;
 
 function subscribeReducedMotion(onStoreChange: () => void) {
-  const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  mediaQuery.addEventListener("change", onStoreChange);
-  return () => mediaQuery.removeEventListener("change", onStoreChange);
+  const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  mediaQuery.addEventListener('change', onStoreChange);
+  return () => mediaQuery.removeEventListener('change', onStoreChange);
 }
 
 function getReducedMotionSnapshot() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 function getReducedMotionServerSnapshot() {
@@ -62,7 +62,9 @@ export function Hero() {
 
   const showPrevious = () => {
     setIsPaused(true);
-    setActive((current) => (current - 1 + heroSlides.length) % heroSlides.length);
+    setActive(
+      (current) => (current - 1 + heroSlides.length) % heroSlides.length,
+    );
   };
 
   const showNext = () => {
@@ -81,7 +83,7 @@ export function Hero() {
     if (!(target instanceof HTMLElement)) return;
 
     if (target === pauseButtonRef.current) {
-      if (target.matches(":focus-visible")) {
+      if (target.matches(':focus-visible')) {
         setIsPaused(true);
       }
       return;
@@ -91,18 +93,18 @@ export function Hero() {
   };
 
   const handleControlsKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "ArrowLeft") {
+    if (event.key === 'ArrowLeft') {
       event.preventDefault();
       showPrevious();
-    } else if (event.key === "ArrowRight") {
+    } else if (event.key === 'ArrowRight') {
       event.preventDefault();
       showNext();
     }
   };
 
   const currentSlide = heroSlides[active];
-  const slideCounter = String(active + 1).padStart(2, "0");
-  const slideTotal = String(heroSlides.length).padStart(2, "0");
+  const slideCounter = String(active + 1).padStart(2, '0');
+  const slideTotal = String(heroSlides.length).padStart(2, '0');
 
   return (
     <section
@@ -116,8 +118,8 @@ export function Hero() {
         {heroSlides.map((slide, index) => {
           const isCurrent = index === active;
           const focalStyle = {
-            "--hero-pos-mobile": slide.mobileObjectPosition,
-            "--hero-pos-desktop": slide.objectPosition,
+            '--hero-pos-mobile': slide.mobileObjectPosition,
+            '--hero-pos-desktop': slide.objectPosition,
           } as CSSProperties;
 
           return (
@@ -125,11 +127,11 @@ export function Hero() {
               key={slide.src}
               aria-hidden={!isCurrent}
               className={cn(
-                "absolute inset-0",
+                'absolute inset-0',
                 prefersReducedMotion
-                  ? "transition-none"
-                  : "transition-opacity duration-[1600ms] ease-[var(--ease-luxury)]",
-                isCurrent ? "opacity-100" : "opacity-0",
+                  ? 'transition-none'
+                  : 'transition-opacity duration-[1600ms] ease-[var(--ease-luxury)]',
+                isCurrent ? 'opacity-100' : 'opacity-0',
               )}
             >
               <Image
@@ -140,11 +142,12 @@ export function Hero() {
                 sizes="100vw"
                 style={focalStyle}
                 className={cn(
-                  "object-cover [object-position:var(--hero-pos-mobile)] md:[object-position:var(--hero-pos-desktop)]",
+                  'object-cover [object-position:var(--hero-pos-mobile)] md:[object-position:var(--hero-pos-desktop)]',
                   prefersReducedMotion
-                    ? "scale-100 transition-none"
-                    : "transition-transform duration-[2200ms] ease-[var(--ease-luxury)]",
-                  !prefersReducedMotion && (isCurrent ? "scale-100" : "scale-[1.035]"),
+                    ? 'scale-100 transition-none'
+                    : 'transition-transform duration-[2200ms] ease-[var(--ease-luxury)]',
+                  !prefersReducedMotion &&
+                    (isCurrent ? 'scale-100' : 'scale-[1.035]'),
                 )}
               />
             </div>
@@ -200,9 +203,9 @@ export function Hero() {
               {hero.primary.label}
               <ArrowRight
                 className={cn(
-                  "h-3.5 w-3.5",
+                  'h-3.5 w-3.5',
                   !prefersReducedMotion &&
-                    "transition-transform duration-300 ease-[var(--ease-luxury)] group-hover:translate-x-0.5",
+                    'transition-transform duration-300 ease-[var(--ease-luxury)] group-hover:translate-x-0.5',
                 )}
               />
             </Link>
@@ -216,9 +219,9 @@ export function Hero() {
               </span>
               <ArrowRight
                 className={cn(
-                  "h-3.5 w-3.5 text-gold transition-colors duration-300 group-hover:text-champagne",
+                  'h-3.5 w-3.5 text-gold transition-colors duration-300 group-hover:text-champagne',
                   !prefersReducedMotion &&
-                    "transition-transform duration-300 ease-[var(--ease-luxury)] group-hover:translate-x-0.5",
+                    'transition-transform duration-300 ease-[var(--ease-luxury)] group-hover:translate-x-0.5',
                 )}
               />
             </Link>
@@ -234,10 +237,10 @@ export function Hero() {
           >
             <div
               className={cn(
-                "h-full bg-gold/80",
+                'h-full bg-gold/80',
                 prefersReducedMotion
-                  ? "transition-none"
-                  : "transition-transform duration-700 ease-[var(--ease-luxury)]",
+                  ? 'transition-none'
+                  : 'transition-transform duration-700 ease-[var(--ease-luxury)]',
               )}
               style={{
                 width: `${100 / heroSlides.length}%`,
@@ -248,7 +251,7 @@ export function Hero() {
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div
-              aria-live={isAutoPlaying ? "off" : "polite"}
+              aria-live={isAutoPlaying ? 'off' : 'polite'}
               aria-atomic="true"
               className="flex min-w-0 items-baseline gap-3.5 sm:items-center sm:gap-5"
             >
@@ -293,22 +296,25 @@ export function Hero() {
                 aria-pressed={!isAutoPlaying}
                 aria-label={
                   prefersReducedMotion
-                    ? "Automatic rotation disabled by reduced motion setting"
+                    ? 'Automatic rotation disabled by reduced motion setting'
                     : isAutoPlaying
-                      ? "Pause slideshow"
-                      : "Resume slideshow"
+                      ? 'Pause slideshow'
+                      : 'Resume slideshow'
                 }
                 className={cn(
-                  "inline-flex min-h-11 min-w-11 items-center justify-center border border-ivory/15 bg-ink/30 text-ivory/80 transition-colors duration-300 focus-visible:border-gold focus-visible:text-champagne",
+                  'inline-flex min-h-11 min-w-11 items-center justify-center border border-ivory/15 bg-ink/30 text-ivory/80 transition-colors duration-300 focus-visible:border-gold focus-visible:text-champagne',
                   prefersReducedMotion
-                    ? "cursor-not-allowed opacity-45"
-                    : "hover:border-gold/60 hover:bg-ink/55 hover:text-champagne",
+                    ? 'cursor-not-allowed opacity-45'
+                    : 'hover:border-gold/60 hover:bg-ink/55 hover:text-champagne',
                 )}
               >
                 {isAutoPlaying ? (
                   <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                 ) : (
-                  <Play className="h-3.5 w-3.5 translate-x-[0.5px]" aria-hidden="true" />
+                  <Play
+                    className="h-3.5 w-3.5 translate-x-[0.5px]"
+                    aria-hidden="true"
+                  />
                 )}
               </button>
 

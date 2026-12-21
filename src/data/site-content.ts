@@ -20,14 +20,14 @@ export const navigation = [
 
 export const heroSlides = [
   {
-    src: '/images/portfolio/img-0986.webp',
+    src: '/images/drive/IMG_0965.png',
     alt: 'Bay-window salon transformed with a bespoke champagne tree, fireplace mantel garland, and chandelier warmth',
     label: 'Residential Installation · Full Salon & Mantel',
     objectPosition: '50% 42%',
     mobileObjectPosition: '44% 38%',
   },
   {
-    src: '/images/portfolio/img-0975.webp',
+    src: '/images/drive/IMG_0975.png',
     alt: 'Luxury hospitality suite styled with an obsidian velvet and antique gold headboard garland and wreath',
     label: 'Hospitality & Suite Styling · Noir & Gold',
     objectPosition: '48% 36%',
@@ -206,3 +206,6 @@ export const contact = {
 } as const;
 
 export const policies = [{ label: 'Privacy' }, { label: 'Terms' }] as const;
+
+/** Stripe Product sold on `/courses`. Price, title, and description stay live in Stripe. */
+export const courseProductId = 'prod_UQRtaduJrbJAlf';

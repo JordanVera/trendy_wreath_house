@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { headers } from "next/headers";
 import type Stripe from "stripe";
+import { courseProductId } from "@/data/site-content";
 import { getStripe } from "@/lib/stripe";
 
 const letters = "abcdefghijklmnopqrstuvwxyz";
@@ -56,12 +57,8 @@ function formatPrice(price: Stripe.Price): string | null {
   return `${amount} / ${interval}`;
 }
 
-function matchesCourseFilter(product: Stripe.Product): boolean {
-  const requiredTag = process.env.STRIPE_COURSE_PRODUCT_TAG?.trim().toLowerCase();
-  if (!requiredTag) return true;
-  const category = product.metadata?.category?.trim().toLowerCase();
-  const type = product.metadata?.type?.trim().toLowerCase();
-  return category === requiredTag || type === requiredTag;
+function isCourseProduct(product: Stripe.Product): boolean {
+  return product.id === courseProductId;
 }
 
 function parseHighlights(raw: string | undefined): string[] {
@@ -129,8 +126,12 @@ function toCourseOffer(product: Stripe.Product, price: Stripe.Price): CourseOffe
     image: product.images?.[0] || FALLBACK_COURSE_IMAGE,
     alt: product.name,
     billing,
-    duration: product.metadata?.duration?.trim() || undefined,
-    featured: product.metadata?.featured?.trim().toLowerCase() === "true",
+    duration:
+      product.metadata?.duration?.trim() ||
+      (billing === "subscription" ? "Monthly membership" : undefined),
+    featured:
+      product.metadata?.featured?.trim().toLowerCase() === "true" ||
+      product.id === courseProductId,
     priceLabel,
     sortOrder,
   };
@@ -143,31 +144,17 @@ export async function loadCourseOffers(): Promise<CourseCatalogResult> {
   }
 
   try {
-    const list = await stripe.products.list({
-      active: true,
-      limit: 100,
-      expand: ["data.default_price"],
+    const product = await stripe.products.retrieve(courseProductId, {
+      expand: ["default_price"],
     });
 
-    const eligible = list.data.filter(matchesCourseFilter);
+    if (!product.active || !isCourseProduct(product)) {
+      return { status: "connected", offers: [] };
+    }
 
-    const resolved = await Promise.all(
-      eligible.map(async (product) => {
-        const price = await resolveActivePrice(stripe, product);
-        if (!price) return null;
-        return toCourseOffer(product, price);
-      }),
-    );
-
-    const offers = resolved
-      .filter((offer): offer is CourseOffer => Boolean(offer))
-      .sort((a, b) => {
-        if (a.featured !== b.featured) return a.featured ? -1 : 1;
-        if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
-        return a.title.localeCompare(b.title);
-      });
-
-    return { status: "connected", offers };
+    const price = await resolveActivePrice(stripe, product);
+    const offer = price ? toCourseOffer(product, price) : null;
+    return { status: "connected", offers: offer ? [offer] : [] };
   } catch (error) {
     console.error("courses.stripe.load_failed", error instanceof Error ? error.message : "unknown");
     return { status: "error", offers: [] };
@@ -191,7 +178,7 @@ export async function createCourseCheckout(
     return { error: "Enrollment is not connected to the studio’s Stripe account yet." };
   }
 
-  if (!productId.startsWith("prod_")) {
+  if (productId !== courseProductId) {
     return { error: "Invalid course selection." };
   }
 
@@ -200,7 +187,7 @@ export async function createCourseCheckout(
       expand: ["default_price"],
     });
 
-    if (!product.active || !matchesCourseFilter(product)) {
+    if (!product.active || !isCourseProduct(product)) {
       return { error: "This course is currently unavailable." };
     }
 
