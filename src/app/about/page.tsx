@@ -38,33 +38,33 @@ export default function AboutPage() {
     <>
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ivory focus:px-4 focus:py-3 focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:text-ivory"
       >
         Skip to content
       </a>
       <Navbar />
       <main id="content">
         {/* Editorial Intro */}
-        <section className="border-b border-gold/20 bg-charcoal pt-36 pb-20 text-ivory lg:pt-44 lg:pb-28">
+        <section className="border-b border-ink/10 bg-ivory pt-36 pb-20 text-ink lg:pt-44 lg:pb-28">
           <div className="mx-auto grid max-w-[1600px] items-center gap-14 px-6 lg:grid-cols-12 lg:px-12">
             <div className="lg:col-span-7">
               <p className="hero-rise eyebrow">{aboutContent.eyebrow}</p>
-              <h1 className="hero-rise-delay-1 display mt-5 text-ivory">
+              <h1 className="hero-rise-delay-1 display mt-5 text-ink">
                 {aboutContent.headline[0]}
-                <span className="mt-1 block italic text-champagne">
+                <span className="mt-1 block italic text-ink/70">
                   {aboutContent.headline[1]}
                 </span>
               </h1>
-              <p className="hero-rise-delay-2 mt-8 max-w-2xl text-lg leading-relaxed text-ivory/85 md:text-xl">
+              <p className="hero-rise-delay-2 mt-8 max-w-2xl text-lg leading-relaxed text-ink/80 md:text-xl">
                 {aboutContent.lead}
               </p>
-              <p className="hero-rise-delay-2 mt-5 text-xs tracking-[0.22em] text-gold uppercase">
+              <p className="hero-rise-delay-2 mt-5 text-xs tracking-[0.22em] text-ink uppercase">
                 Serving {site.serviceArea}
               </p>
             </div>
             <div className="lg:col-span-5">
               <ImageReveal>
-                <div className="relative aspect-[4/5] overflow-hidden border border-gold/25 bg-espresso">
+                <div className="relative aspect-[4/5] overflow-hidden border border-ink/10 bg-alabaster">
                   <Image
                     src={aboutContent.portrait}
                     alt={aboutContent.portraitAlt}
@@ -80,16 +80,16 @@ export default function AboutPage() {
         </section>
 
         {/* Story & Evolution */}
-        <section className="bg-ink py-24 text-ivory lg:py-32">
+        <section className="bg-alabaster py-24 text-ink lg:py-32">
           <div className="mx-auto grid max-w-[1600px] gap-12 px-6 lg:grid-cols-12 lg:px-12">
             <div className="lg:col-span-4">
               <p className="eyebrow">Our Philosophy</p>
-              <h2 className="mt-4 font-serif text-4xl leading-tight text-ivory md:text-5xl">
+              <h2 className="mt-4 font-serif text-4xl leading-tight text-ink md:text-5xl">
                 From the front door
-                <span className="block italic text-champagne">to every room beyond.</span>
+                <span className="block italic text-ink/70">to every room beyond.</span>
               </h2>
             </div>
-            <div className="flex flex-col gap-6 text-base leading-relaxed text-ivory/80 md:text-lg lg:col-span-7 lg:col-start-6">
+            <div className="flex flex-col gap-6 text-base leading-relaxed text-ink/80 md:text-lg lg:col-span-7 lg:col-start-6">
               {aboutContent.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -109,14 +109,14 @@ export default function AboutPage() {
         {/* Core Values Band */}
         <section className="bg-alabaster py-24 text-ink">
           <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
-            <p className="text-[0.72rem] font-medium tracking-[0.28em] text-[#8a6f39] uppercase">
+            <p className="text-[0.72rem] font-medium tracking-[0.28em] text-ink uppercase">
               What Sets the House Apart
             </p>
             <div className="mt-12 grid gap-8 md:grid-cols-3">
               {aboutContent.values.map((value, index) => (
                 <Reveal key={value.title} delay={index * 0.08}>
                   <div className="border-t border-ink/20 pt-7">
-                    <span className="font-serif text-4xl text-[#8a6f39]">
+                    <span className="font-serif text-4xl text-ink">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <h3 className="mt-4 font-serif text-3xl text-ink">{value.title}</h3>
@@ -131,14 +131,14 @@ export default function AboutPage() {
         </section>
 
         {/* Craftsmanship Triptych */}
-        <section className="border-t border-gold/20 bg-charcoal py-24 text-ivory">
+        <section className="border-t border-ink/10 bg-ivory py-24 text-ink">
           <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="eyebrow">Up Close</p>
-                <h2 className="display-page mt-3 text-ivory">
+                <h2 className="display-page mt-3 text-ink">
                   The craft is in
-                  <span className="italic text-champagne"> every layer.</span>
+                  <span className="italic text-ink/70"> every layer.</span>
                 </h2>
               </div>
               <Link href="/courses" className="nav-link w-fit">
@@ -149,7 +149,7 @@ export default function AboutPage() {
             <div className="mt-12 grid gap-6 md:grid-cols-3">
               {craftDetails.map((detail) => (
                 <figure key={detail.src} className="flex flex-col">
-                  <div className="image-mask relative aspect-[4/5] overflow-hidden border border-gold/20 bg-espresso">
+                  <div className="image-mask relative aspect-[4/5] overflow-hidden border border-ink/10 bg-alabaster">
                     <Image
                       src={detail.src}
                       alt={detail.alt}

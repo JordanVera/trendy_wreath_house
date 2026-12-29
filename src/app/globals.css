@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #0d0c0a;
-  --charcoal: #161411;
-  --espresso: #201c17;
-  --gold: #c4a668;
-  --champagne: #e3cfa6;
-  --ivory: #f6f1e7;
-  --alabaster: #efe8db;
-  --muted: #b3ab9e;
+  --ink: #111111;
+  --charcoal: #1a1a1a;
+  --espresso: #2a2a2a;
+  --gold: #111111;
+  --champagne: #2f2f2f;
+  --ivory: #ffffff;
+  --alabaster: #f4f4f4;
+  --muted: #5c5c5c;
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
   --header-height: 5rem;
 }
@@ -64,19 +64,19 @@ section[id] {
 }
 
 body {
-  background: var(--ink);
-  color: var(--ivory);
+  background: var(--ivory);
+  color: var(--ink);
   font-family: var(--font-jost), sans-serif;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--gold);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--ivory);
 }
 
 :focus-visible {
-  outline: 1px solid var(--gold);
+  outline: 1px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -86,7 +86,7 @@ body {
   font-weight: 500;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--ink);
 }
 
 .display {
@@ -114,7 +114,7 @@ body {
 
 .nav-link {
   position: relative;
-  color: var(--ivory);
+  color: var(--ink);
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -132,7 +132,7 @@ body {
   bottom: -0.35rem;
   height: 1px;
   width: 100%;
-  background: var(--gold);
+  background: var(--ink);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.4s var(--ease-luxury);
@@ -145,7 +145,20 @@ body {
 }
 
 .nav-link[data-active="true"] {
-  color: var(--champagne);
+  color: var(--ink);
+}
+
+.nav-link-on-dark {
+  color: var(--ivory);
+}
+
+.nav-link-on-dark:hover,
+.nav-link-on-dark[data-active="true"] {
+  color: var(--ivory);
+}
+
+.nav-link-on-dark::after {
+  background: var(--ivory);
 }
 
 .btn-gold {
@@ -154,8 +167,33 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  border: 1px solid rgba(196, 166, 104, 0.85);
-  background: var(--gold);
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  padding: 0 1.75rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  transition:
+    background-color 0.35s var(--ease-luxury),
+    color 0.35s var(--ease-luxury),
+    border-color 0.35s var(--ease-luxury);
+}
+
+.btn-gold:hover {
+  background: var(--charcoal);
+  border-color: var(--charcoal);
+}
+
+.btn-light {
+  display: inline-flex;
+  min-height: 2.85rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 1px solid var(--ivory);
+  background: var(--ivory);
   padding: 0 1.75rem;
   font-size: 0.72rem;
   font-weight: 500;
@@ -168,9 +206,9 @@ body {
     border-color 0.35s var(--ease-luxury);
 }
 
-.btn-gold:hover {
-  background: var(--champagne);
-  border-color: var(--champagne);
+.btn-light:hover {
+  background: var(--alabaster);
+  border-color: var(--alabaster);
 }
 
 .btn-outline {
@@ -179,7 +217,33 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  border: 1px solid rgba(196, 166, 104, 0.65);
+  border: 1px solid rgba(17, 17, 17, 0.7);
+  background: transparent;
+  padding: 0 1.75rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition:
+    background-color 0.35s var(--ease-luxury),
+    color 0.35s var(--ease-luxury),
+    border-color 0.35s var(--ease-luxury);
+}
+
+.btn-outline:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ivory);
+}
+
+.btn-outline-light {
+  display: inline-flex;
+  min-height: 2.85rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
   background: transparent;
   padding: 0 1.75rem;
   font-size: 0.72rem;
@@ -193,9 +257,9 @@ body {
     border-color 0.35s var(--ease-luxury);
 }
 
-.btn-outline:hover {
-  background: var(--gold);
-  border-color: var(--gold);
+.btn-outline-light:hover {
+  background: var(--ivory);
+  border-color: var(--ivory);
   color: var(--ink);
 }
 
@@ -205,7 +269,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  border: 1px solid rgba(13, 12, 10, 0.75);
+  border: 1px solid rgba(17, 17, 17, 0.75);
   background: transparent;
   padding: 0 1.75rem;
   font-size: 0.72rem;

@@ -33,7 +33,7 @@ export function EnrollForm({
         <p
           role="alert"
           className={
-            tone === "light" ? "max-w-xs text-xs text-ink/80" : "max-w-xs text-xs text-champagne"
+            "max-w-xs text-xs text-ink/80"
           }
         >
           {state.error}

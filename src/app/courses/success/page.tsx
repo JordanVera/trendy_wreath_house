@@ -19,7 +19,7 @@ export default function CourseSuccessPage({
   return (
     <>
       <Navbar />
-      <main className="min-h-[75svh] bg-ink px-6 pt-40 pb-24 text-ivory lg:px-12">
+      <main className="min-h-[75svh] bg-ivory px-6 pt-40 pb-24 text-ink lg:px-12">
         <Suspense fallback={<Confirmation title={null} paid={false} pending />}>
           <Confirmed searchParams={searchParams} />
         </Suspense>
@@ -68,10 +68,10 @@ function Confirmation({
       : "If you completed checkout, your Stripe receipt is your confirmation. Access follows automatically once payment clears — you do not need to pay again.";
 
   return (
-    <div className="mx-auto max-w-3xl border border-gold/25 bg-charcoal p-8 md:p-14">
-      {paid ? <CheckCircle2 className="h-9 w-9 text-gold" /> : null}
+    <div className="mx-auto max-w-3xl border border-ink/10 bg-alabaster p-8 md:p-14">
+      {paid ? <CheckCircle2 className="h-9 w-9 text-ink" /> : null}
       <p className="mt-5 eyebrow">Online Courses · Enrollment</p>
-      <h1 className="display-page mt-4 text-ivory">{heading}</h1>
+      <h1 className="display-page mt-4 text-ink">{heading}</h1>
       <p className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">{body}</p>
       <div className="mt-10 flex flex-wrap gap-4">
         <Link href="/courses" className="btn-gold">

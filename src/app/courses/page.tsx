@@ -20,22 +20,22 @@ export default function CoursesPage({
     <>
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ivory focus:px-4 focus:py-3 focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:text-ivory"
       >
         Skip to content
       </a>
       <Navbar />
       <main id="content">
-        <section className="border-b border-gold/20 bg-charcoal pt-36 pb-20 text-ivory lg:pt-44 lg:pb-24">
+        <section className="border-b border-ink/10 bg-ivory pt-36 pb-20 text-ink lg:pt-44 lg:pb-24">
           <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
             <p className="hero-rise eyebrow">The Trendy Wreath Academy</p>
-            <h1 className="hero-rise-delay-1 display mt-5 max-w-4xl text-ivory">
+            <h1 className="hero-rise-delay-1 display mt-5 max-w-4xl text-ink">
               Learn the craft
-              <span className="mt-1 block italic text-champagne">
+              <span className="mt-1 block italic text-ink/70">
                 of the house.
               </span>
             </h1>
-            <p className="hero-rise-delay-2 mt-7 max-w-2xl text-base leading-relaxed text-ivory/80 md:text-lg">
+            <p className="hero-rise-delay-2 mt-7 max-w-2xl text-base leading-relaxed text-ink/80 md:text-lg">
               A monthly membership for makers and wreath designers — weekly
               tutorials, live Q&amp;A, and a private studio community, enrolled
               securely through Stripe Checkout.
@@ -47,13 +47,13 @@ export default function CoursesPage({
           <Catalog searchParams={searchParams} />
         </Suspense>
 
-        <section className="border-t border-gold/20 bg-charcoal text-ivory">
+        <section className="border-t border-ink/10 bg-alabaster text-ink">
           <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-24 md:grid-cols-12 lg:px-12 lg:py-28">
             <div className="md:col-span-5">
               <p className="eyebrow">How Enrollment Works</p>
-              <h2 className="display-page mt-4 text-ivory">
+              <h2 className="display-page mt-4 text-ink">
                 Simple, secure
-                <span className="mt-1 block italic text-champagne">
+                <span className="mt-1 block italic text-ink/70">
                   from checkout to studio.
                 </span>
               </h2>
@@ -78,10 +78,10 @@ export default function CoursesPage({
           </div>
         </section>
 
-        <section className="border-t border-gold/15 bg-ink text-ivory">
+        <section className="border-t border-ink/10 bg-ivory text-ink">
           <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-6 px-6 py-16 md:flex-row md:items-center lg:px-12">
             <div>
-              <p className="font-serif text-3xl text-ivory">
+              <p className="font-serif text-3xl text-ink">
                 Looking for residential or commercial installations instead?
               </p>
               <p className="mt-2 text-sm text-muted">
@@ -113,10 +113,10 @@ async function Catalog({
 
 function CatalogFallback() {
   return (
-    <div className="bg-ink px-6 py-24 lg:px-12" aria-hidden="true">
+    <div className="bg-ivory px-6 py-24 lg:px-12" aria-hidden="true">
       <div className="mx-auto grid max-w-[1600px] gap-8 md:grid-cols-3">
         {Array.from({ length: 3 }).map((_, index) => (
-          <div key={index} className="aspect-[4/5] bg-charcoal" />
+          <div key={index} className="aspect-[4/5] bg-alabaster" />
         ))}
       </div>
     </div>
@@ -133,10 +133,10 @@ function Step({
   body: string;
 }) {
   return (
-    <li className="grid gap-4 border-t border-gold/25 pt-7 sm:grid-cols-[4.5rem_1fr]">
-      <span className="font-serif text-4xl text-gold">{number}</span>
+    <li className="grid gap-4 border-t border-ink/15 pt-7 sm:grid-cols-[4.5rem_1fr]">
+      <span className="font-serif text-4xl text-ink">{number}</span>
       <div>
-        <h3 className="font-serif text-3xl leading-tight text-ivory">
+        <h3 className="font-serif text-3xl leading-tight text-ink">
           {title}
         </h3>
         <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">

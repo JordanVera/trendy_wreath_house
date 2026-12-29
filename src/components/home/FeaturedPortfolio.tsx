@@ -23,14 +23,14 @@ export function FeaturedPortfolio() {
     .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 
   return (
-    <section aria-labelledby="featured-work-heading" className="bg-ink py-24 text-ivory lg:py-32">
+    <section aria-labelledby="featured-work-heading" className="bg-alabaster py-24 text-ink lg:py-32">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <p className="eyebrow">Selected Installations</p>
-            <h2 id="featured-work-heading" className="display-page mt-4 text-ivory">
+            <h2 id="featured-work-heading" className="display-page mt-4 text-ink">
               Our work,
-              <span className="mt-1 block italic text-champagne">in full scale.</span>
+              <span className="mt-1 block italic text-ink/70">in full scale.</span>
             </h2>
           </div>
           <div className="md:col-span-5 md:flex md:flex-col md:items-end md:text-right">
@@ -50,7 +50,7 @@ export function FeaturedPortfolio() {
             <article key={item.id} className={cn("col-span-12", span)}>
               <Link href={`/portfolio?category=${item.category}`} className="group block h-full">
                 <ImageReveal className="h-full">
-                  <div className="image-mask relative aspect-[4/5] w-full overflow-hidden border border-gold/15 bg-charcoal md:aspect-auto md:h-[480px] lg:h-[540px] xl:h-[600px]">
+                  <div className="image-mask relative aspect-[4/5] w-full overflow-hidden border border-ink/10 bg-ink md:aspect-auto md:h-[480px] lg:h-[540px] xl:h-[600px]">
                     <Image
                       src={item.src}
                       alt={item.alt}
@@ -64,7 +64,7 @@ export function FeaturedPortfolio() {
                       className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95"
                     />
                     <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-                      <p className="text-[0.65rem] tracking-[0.24em] text-gold uppercase">
+                      <p className="text-[0.65rem] tracking-[0.24em] text-ivory/80 uppercase">
                         {item.space}
                       </p>
                       <h3 className="mt-2 font-serif text-3xl leading-none text-ivory md:text-4xl">

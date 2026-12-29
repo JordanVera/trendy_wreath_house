@@ -49,7 +49,7 @@ export default function ServicesPage() {
     <>
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ivory focus:px-4 focus:py-3 focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:text-ivory"
       >
         Skip to content
       </a>
@@ -73,10 +73,10 @@ export default function ServicesPage() {
           </div>
 
           <div className="relative z-10 mx-auto max-w-[1600px] px-6 lg:px-12">
-            <p className="hero-rise eyebrow">Services &amp; Capabilities</p>
+            <p className="hero-rise eyebrow !text-ivory">Services &amp; Capabilities</p>
             <h1 className="hero-rise-delay-1 display mt-5 max-w-4xl text-ivory">
               Full-service seasonal design
-              <span className="mt-1 block italic text-champagne">for homes &amp; businesses.</span>
+              <span className="mt-1 block italic text-ivory/85">for homes &amp; businesses.</span>
             </h1>
             <p className="hero-rise-delay-2 mt-7 max-w-2xl text-base leading-relaxed text-ivory/80 md:text-lg">
               Whether dressing a single statement threshold, transforming an entire private residence,
@@ -88,7 +88,7 @@ export default function ServicesPage() {
                 <a
                   key={pillar.id}
                   href={`#${pillar.id}`}
-                  className="border border-gold/30 bg-ink/70 px-4 py-2.5 text-[0.68rem] tracking-[0.2em] text-ivory uppercase backdrop-blur-sm transition-colors hover:border-gold hover:text-champagne"
+                  className="border border-ivory/30 bg-ink/70 px-4 py-2.5 text-[0.68rem] tracking-[0.2em] text-ivory uppercase backdrop-blur-sm transition-colors hover:border-ivory hover:text-ivory"
                 >
                   {pillar.number} · {pillar.title}
                 </a>
@@ -98,28 +98,22 @@ export default function ServicesPage() {
         </section>
 
         {/* Detailed Service Pillars */}
-        <section className="bg-ink text-ivory">
+        <section className="bg-ivory text-ink">
           {servicePillars.map((pillar, index) => {
             const isReversed = index % 2 === 1;
-            const isLight = index === 1;
             return (
               <div
                 key={pillar.id}
                 id={pillar.id}
                 className={cn(
-                  "scroll-mt-24 border-t border-gold/15 py-20 lg:py-28",
-                  isLight ? "bg-alabaster text-ink" : index % 2 === 0 ? "bg-charcoal" : "bg-ink",
+                  "scroll-mt-24 border-t border-ink/10 py-20 lg:py-28",
+                  index % 2 === 0 ? "bg-ivory text-ink" : "bg-alabaster text-ink",
                 )}
               >
                 <div className="mx-auto grid max-w-[1600px] items-center gap-12 px-6 lg:grid-cols-12 lg:gap-16 lg:px-12">
                   <div className={cn("lg:col-span-6", isReversed ? "lg:order-2" : "lg:order-1")}>
                     <ImageReveal>
-                      <div
-                        className={cn(
-                          "image-mask relative aspect-[4/4.6] overflow-hidden border",
-                          isLight ? "border-ink/15 bg-ink/10" : "border-gold/20 bg-espresso",
-                        )}
-                      >
+                      <div className="image-mask relative aspect-[4/4.6] overflow-hidden border border-ink/10 bg-ivory">
                         <Image
                           src={pillar.image}
                           alt={pillar.alt}
@@ -135,44 +129,21 @@ export default function ServicesPage() {
                   <Reveal
                     className={cn("lg:col-span-6", isReversed ? "lg:order-1" : "lg:order-2")}
                   >
-                    <p
-                      className={cn(
-                        "text-[0.72rem] font-medium tracking-[0.26em] uppercase",
-                        isLight ? "text-[#8a6f39]" : "text-gold",
-                      )}
-                    >
+                    <p className="text-[0.72rem] font-medium tracking-[0.26em] text-ink uppercase">
                       {pillar.number} — {pillar.eyebrow}
                     </p>
-                    <h2
-                      className={cn(
-                        "display-page mt-4",
-                        isLight ? "text-ink" : "text-ivory",
-                      )}
-                    >
+                    <h2 className="display-page mt-4 text-ink">
                       {pillar.title}
                     </h2>
-                    <p
-                      className={cn(
-                        "mt-6 max-w-xl text-base leading-relaxed md:text-lg",
-                        isLight ? "text-ink/75" : "text-ivory/80",
-                      )}
-                    >
+                    <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/75 md:text-lg">
                       {pillar.summary}
                     </p>
-                    <ul
-                      className={cn(
-                        "mt-8 flex max-w-xl flex-col gap-3.5 border-t pt-8 text-sm md:text-base",
-                        isLight ? "border-ink/15 text-ink/80" : "border-gold/25 text-muted",
-                      )}
-                    >
+                    <ul className="mt-8 flex max-w-xl flex-col gap-3.5 border-t border-ink/15 pt-8 text-sm text-ink/80 md:text-base">
                       {pillar.highlights.map((item) => (
                         <li key={item} className="flex items-start gap-3">
                           <span
                             aria-hidden="true"
-                            className={cn(
-                              "mt-2 h-1.5 w-1.5 shrink-0",
-                              isLight ? "bg-[#9b7d42]" : "bg-gold",
-                            )}
+                            className="mt-2 h-1.5 w-1.5 shrink-0 bg-ink"
                           />
                           <span>{item}</span>
                         </li>
@@ -181,19 +152,14 @@ export default function ServicesPage() {
                     <div className="mt-10 flex flex-wrap items-center gap-5">
                       <Link
                         href={`/contact?service=${pillar.inquiryParam}`}
-                        className={isLight ? "btn-outline-dark" : "btn-gold"}
+                        className="btn-gold"
                       >
                         Request a Proposal
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                       <Link
                         href={`/portfolio?category=${pillar.inquiryParam}`}
-                        className={cn(
-                          "text-[0.72rem] tracking-[0.2em] uppercase transition-colors",
-                          isLight
-                            ? "text-ink/70 hover:text-ink"
-                            : "text-champagne hover:text-ivory",
-                        )}
+                        className="text-[0.72rem] tracking-[0.2em] text-ink/70 uppercase transition-colors hover:text-ink"
                       >
                         See related work
                       </Link>
@@ -206,22 +172,22 @@ export default function ServicesPage() {
         </section>
 
         {/* Four-Season Calendar */}
-        <section className="border-t border-gold/20 bg-espresso py-24 text-ivory lg:py-28">
+        <section className="border-t border-ink/10 bg-ivory py-24 text-ink lg:py-28">
           <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
             <p className="eyebrow">All Twelve Months</p>
-            <h2 className="display-page mt-4 max-w-3xl text-ivory">
+            <h2 className="display-page mt-4 max-w-3xl text-ink">
               A seasonal calendar built
-              <span className="mt-1 block italic text-champagne">for year-round welcoming spaces.</span>
+              <span className="mt-1 block italic text-ink/70">for year-round welcoming spaces.</span>
             </h2>
             <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
               {calendarSeasons.map((item, index) => (
                 <Reveal key={item.season} delay={index * 0.06}>
-                  <div className="flex h-full flex-col border border-gold/20 bg-charcoal/80 p-7">
-                    <p className="text-[0.68rem] tracking-[0.24em] text-gold uppercase">
+                  <div className="flex h-full flex-col border border-ink/10 bg-alabaster p-7">
+                    <p className="text-[0.68rem] tracking-[0.24em] text-ink uppercase">
                       Season {String(index + 1).padStart(2, "0")}
                     </p>
-                    <h3 className="mt-3 font-serif text-3xl text-ivory">{item.season}</h3>
-                    <p className="mt-2 text-xs tracking-[0.14em] text-champagne uppercase">
+                    <h3 className="mt-3 font-serif text-3xl text-ink">{item.season}</h3>
+                    <p className="mt-2 text-xs tracking-[0.14em] text-ink/70 uppercase">
                       {item.focus}
                     </p>
                     <p className="mt-4 text-sm leading-relaxed text-muted">{item.description}</p>

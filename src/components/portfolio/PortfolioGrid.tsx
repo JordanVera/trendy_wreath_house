@@ -83,10 +83,10 @@ export function PortfolioGrid() {
   }, [activeIndex, filtered.length]);
 
   return (
-    <section className="bg-ink py-16 text-ivory lg:py-24">
+    <section className="bg-ivory py-16 text-ink lg:py-24">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
         {/* Filter Bar */}
-        <div className="flex flex-col gap-5 border-b border-gold/20 pb-8 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-5 border-b border-ink/10 pb-8 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap gap-2.5" role="tablist" aria-label="Filter portfolio by category">
             {portfolioCategories.map((category) => {
               const count =
@@ -107,12 +107,12 @@ export function PortfolioGrid() {
                   className={cn(
                     "inline-flex min-h-11 items-center gap-2 border px-4 text-[0.7rem] tracking-[0.2em] uppercase transition-all duration-300",
                     active
-                      ? "border-gold bg-gold text-ink font-medium"
-                      : "border-gold/25 bg-charcoal text-ivory/85 hover:border-gold/60 hover:text-champagne",
+                      ? "border-ink bg-ink text-ivory font-medium"
+                      : "border-ink/15 bg-alabaster text-ink/85 hover:border-ink/50 hover:text-ink",
                   )}
                 >
                   <span>{category.label}</span>
-                  <span className={cn("text-[0.65rem]", active ? "text-ink/75" : "text-gold")}>
+                  <span className={cn("text-[0.65rem]", active ? "text-ivory/75" : "text-ink/55")}>
                     {count}
                   </span>
                 </button>
@@ -137,7 +137,7 @@ export function PortfolioGrid() {
                   setActiveIndex(index);
                 }}
                 className={cn(
-                  "image-mask group relative flex flex-col overflow-hidden border border-gold/15 bg-charcoal text-left transition-colors hover:border-gold/45",
+                  "image-mask group relative flex flex-col overflow-hidden border border-ink/10 bg-ink text-left transition-colors hover:border-ink/40",
                   isLandscape && selectedCategory === "all" ? "sm:col-span-2 lg:col-span-2" : "",
                 )}
               >
@@ -155,7 +155,7 @@ export function PortfolioGrid() {
                     className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent opacity-75 transition-opacity duration-500 group-hover:opacity-95"
                   />
                   <div className="absolute inset-x-0 bottom-0 p-6">
-                    <p className="text-[0.64rem] tracking-[0.24em] text-gold uppercase">
+                    <p className="text-[0.64rem] tracking-[0.24em] text-ivory/80 uppercase">
                       {item.space}
                     </p>
                     <h2 className="mt-1.5 font-serif text-2xl leading-tight text-ivory md:text-3xl">
@@ -179,16 +179,16 @@ export function PortfolioGrid() {
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/96 p-4 backdrop-blur-sm md:p-10"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/80 p-4 backdrop-blur-sm md:p-10"
         >
-          <div className="flex max-h-full w-full max-w-6xl flex-col border border-gold/25 bg-charcoal p-5 md:p-8">
-            <div className="mb-5 flex items-start justify-between gap-4 border-b border-gold/15 pb-4">
+          <div className="flex max-h-full w-full max-w-6xl flex-col border border-ink/10 bg-ivory p-5 md:p-8">
+            <div className="mb-5 flex items-start justify-between gap-4 border-b border-ink/10 pb-4">
               <div>
-                <p className="text-[0.66rem] tracking-[0.24em] text-gold uppercase">
+                <p className="text-[0.66rem] tracking-[0.24em] text-ink/70 uppercase">
                   {activeItem.space} · {String(activeIndex + 1).padStart(2, "0")} /{" "}
                   {String(filtered.length).padStart(2, "0")}
                 </p>
-                <h3 id={titleId} className="mt-1 font-serif text-3xl text-ivory">
+                <h3 id={titleId} className="mt-1 font-serif text-3xl text-ink">
                   {activeItem.title}
                 </h3>
               </div>
@@ -200,14 +200,14 @@ export function PortfolioGrid() {
                   setActiveIndex(null);
                   trigger?.focus();
                 }}
-                className="inline-flex min-h-11 items-center gap-2 border border-gold/30 px-4 text-[0.7rem] tracking-[0.2em] text-ivory uppercase transition-colors hover:border-gold hover:text-champagne"
+                className="inline-flex min-h-11 items-center gap-2 border border-ink/20 px-4 text-[0.7rem] tracking-[0.2em] text-ink uppercase transition-colors hover:border-ink"
               >
-                <X className="h-4 w-4 text-gold" />
+                <X className="h-4 w-4 text-ink" />
                 Close
               </button>
             </div>
 
-            <div className="relative h-[56svh] w-full overflow-hidden bg-ink/70">
+            <div className="relative h-[56svh] w-full overflow-hidden bg-alabaster">
               <Image
                 src={activeItem.src}
                 alt={activeItem.alt}
@@ -217,7 +217,7 @@ export function PortfolioGrid() {
               />
             </div>
 
-            <div className="mt-5 flex flex-col gap-4 border-t border-gold/15 pt-5 md:flex-row md:items-center md:justify-between">
+            <div className="mt-5 flex flex-col gap-4 border-t border-ink/10 pt-5 md:flex-row md:items-center md:justify-between">
               <p className="max-w-xl text-sm leading-relaxed text-muted">{activeItem.subtitle}</p>
               <div className="flex flex-wrap items-center gap-3">
                 <button
@@ -229,9 +229,9 @@ export function PortfolioGrid() {
                         : (current - 1 + filtered.length) % filtered.length,
                     )
                   }
-                  className="inline-flex min-h-11 items-center gap-2 border border-gold/30 px-4 text-[0.68rem] tracking-[0.2em] text-ivory uppercase transition-colors hover:border-gold"
+                  className="inline-flex min-h-11 items-center gap-2 border border-ink/20 px-4 text-[0.68rem] tracking-[0.2em] text-ink uppercase transition-colors hover:border-ink"
                 >
-                  <ArrowLeft className="h-3.5 w-3.5 text-gold" />
+                  <ArrowLeft className="h-3.5 w-3.5 text-ink" />
                   Prev
                 </button>
                 <button
@@ -241,10 +241,10 @@ export function PortfolioGrid() {
                       current === null ? current : (current + 1) % filtered.length,
                     )
                   }
-                  className="inline-flex min-h-11 items-center gap-2 border border-gold/30 px-4 text-[0.68rem] tracking-[0.2em] text-ivory uppercase transition-colors hover:border-gold"
+                  className="inline-flex min-h-11 items-center gap-2 border border-ink/20 px-4 text-[0.68rem] tracking-[0.2em] text-ink uppercase transition-colors hover:border-ink"
                 >
                   Next
-                  <ArrowRight className="h-3.5 w-3.5 text-gold" />
+                  <ArrowRight className="h-3.5 w-3.5 text-ink" />
                 </button>
                 <Link
                   href={`/contact?service=${activeItem.category}`}
