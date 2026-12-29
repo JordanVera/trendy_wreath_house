@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${jost.variable} ${cormorant.variable} h-full`}>
-      <body className="min-h-full bg-ink text-ivory antialiased">
+      <body className="min-h-full bg-ivory text-ink antialiased">
         <MotionRoot>{children}</MotionRoot>
       </body>
     </html>

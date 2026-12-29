@@ -22,32 +22,32 @@ export default function ContactPage() {
     <>
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ivory focus:px-4 focus:py-3 focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:text-ivory"
       >
         Skip to content
       </a>
       <Navbar />
-      <main id="content" className="bg-ink text-ivory">
+      <main id="content" className="bg-ivory text-ink">
         <section className="pt-36 pb-24 lg:pt-44 lg:pb-32">
           <div className="mx-auto grid max-w-[1600px] gap-14 px-6 lg:grid-cols-12 lg:px-12">
             {/* Left Studio Info */}
             <div className="lg:col-span-5">
               <p className="hero-rise eyebrow">Consultation &amp; Inquiries</p>
-              <h1 className="hero-rise-delay-1 display mt-5 text-ivory">
+              <h1 className="hero-rise-delay-1 display mt-5 text-ink">
                 Let’s design
-                <span className="mt-1 block italic text-champagne">something unforgettable.</span>
+                <span className="mt-1 block italic text-ink/70">something unforgettable.</span>
               </h1>
-              <p className="hero-rise-delay-2 mt-7 max-w-md text-base leading-relaxed text-ivory/80 md:text-lg">
+              <p className="hero-rise-delay-2 mt-7 max-w-md text-base leading-relaxed text-ink/80 md:text-lg">
                 Tell us about your home, storefront, hospitality venue, or custom seasonal piece.
                 We accept residential and commercial projects throughout the year.
               </p>
 
-              <div className="mt-12 flex flex-col gap-6 border-t border-gold/20 pt-8 text-sm">
+              <div className="mt-12 flex flex-col gap-6 border-t border-ink/10 pt-8 text-sm">
                 <div className="flex items-start gap-4">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
                   <div>
-                    <p className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">Service Area</p>
-                    <p className="mt-1 text-ivory/90">{contact.location}</p>
+                    <p className="text-[0.68rem] tracking-[0.22em] text-ink uppercase">Service Area</p>
+                    <p className="mt-1 text-ink/90">{contact.location}</p>
                     <p className="mt-1 text-xs text-muted">
                       On-site installations for residences, boutiques, offices, and hospitality venues.
                     </p>
@@ -55,9 +55,9 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
                   <div>
-                    <p className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">Direct Phone</p>
+                    <p className="text-[0.68rem] tracking-[0.22em] text-ink uppercase">Direct Phone</p>
                     <div className="mt-1 flex flex-col gap-1">
                       {contact.phones.map((phone) => (
                         <a key={phone} href={telHref(phone)} className="nav-link w-fit">
@@ -69,9 +69,9 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
                   <div>
-                    <p className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">Email</p>
+                    <p className="text-[0.68rem] tracking-[0.22em] text-ink uppercase">Email</p>
                     <a href={`mailto:${contact.email}`} className="nav-link mt-1 inline-flex">
                       {contact.email}
                     </a>
@@ -84,7 +84,7 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               <Suspense
                 fallback={
-                  <div className="h-[620px] border border-gold/20 bg-charcoal" aria-hidden="true" />
+                  <div className="h-[620px] border border-ink/10 bg-alabaster" aria-hidden="true" />
                 }
               >
                 <ConsultationForm />

@@ -22,10 +22,10 @@ export function ConsultationBand() {
 
       <div className="relative z-10 mx-auto grid max-w-[1600px] items-center gap-10 px-6 py-24 lg:grid-cols-12 lg:px-12 lg:py-32">
         <div className="lg:col-span-8">
-          <p className="eyebrow">Begin Your Project</p>
+          <p className="eyebrow !text-ivory">Begin Your Project</p>
           <h2 id="consultation-cta-heading" className="display-page mt-4 text-ivory">
             Ready to transform
-            <span className="mt-1 block italic text-champagne">your home or commercial space?</span>
+            <span className="mt-1 block italic text-ivory/85">your home or commercial space?</span>
           </h2>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/80 md:text-lg">
             Tell us about your residence, storefront, or upcoming season. We book residential and
@@ -33,11 +33,11 @@ export function ConsultationBand() {
           </p>
         </div>
         <div className="flex flex-col items-start gap-5 lg:col-span-4 lg:items-end">
-          <Link href="/contact" className="btn-gold">
+          <Link href="/contact" className="btn-light">
             Book a Consultation
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
-          <p className="text-xs tracking-[0.18em] text-muted uppercase">
+          <p className="text-xs tracking-[0.18em] text-ivory/60 uppercase">
             Or call {contact.phones[0]}
           </p>
         </div>

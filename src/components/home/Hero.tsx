@@ -182,14 +182,14 @@ export function Hero() {
       {/* Main editorial composition + discreet bottom caption rail */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col justify-end px-6 pt-36 pb-8 lg:px-12 lg:pt-44 lg:pb-11">
         <div className="max-w-4xl">
-          <p className="hero-rise eyebrow flex items-center gap-3.5 !text-champagne [text-shadow:0_1px_16px_rgba(13,12,10,0.9)]">
-            <span aria-hidden="true" className="h-px w-8 bg-gold/85" />
+          <p className="hero-rise eyebrow flex items-center gap-3.5 !text-ivory [text-shadow:0_1px_16px_rgba(13,12,10,0.9)]">
+            <span aria-hidden="true" className="h-px w-8 bg-ivory/85" />
             <span>{hero.eyebrow}</span>
           </p>
 
           <h1 className="hero-rise-delay-1 display mt-5 text-ivory [text-shadow:0_2px_28px_rgba(13,12,10,0.55)]">
             {hero.title[0]}
-            <span className="mt-2 block italic text-champagne">
+            <span className="mt-2 block italic text-ivory/90">
               {hero.title[1]}
             </span>
           </h1>
@@ -199,7 +199,7 @@ export function Hero() {
           </p>
 
           <div className="hero-rise-delay-2 mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link href={hero.primary.href} className="btn-gold group">
+            <Link href={hero.primary.href} className="btn-light group">
               {hero.primary.label}
               <ArrowRight
                 className={cn(
@@ -212,14 +212,14 @@ export function Hero() {
 
             <Link
               href={hero.secondary.href}
-              className="group inline-flex min-h-11 items-center gap-2.5 py-2 text-[0.72rem] font-medium tracking-[0.22em] text-ivory/90 uppercase transition-colors duration-300 hover:text-champagne"
+              className="group inline-flex min-h-11 items-center gap-2.5 py-2 text-[0.72rem] font-medium tracking-[0.22em] text-ivory/90 uppercase transition-colors duration-300 hover:text-ivory"
             >
-              <span className="border-b border-gold/50 pb-1 transition-colors duration-300 group-hover:border-champagne">
+              <span className="border-b border-ivory/50 pb-1 transition-colors duration-300 group-hover:border-ivory">
                 {hero.secondary.label}
               </span>
               <ArrowRight
                 className={cn(
-                  'h-3.5 w-3.5 text-gold transition-colors duration-300 group-hover:text-champagne',
+                  'h-3.5 w-3.5 text-ivory transition-colors duration-300 group-hover:text-ivory',
                   !prefersReducedMotion &&
                     'transition-transform duration-300 ease-[var(--ease-luxury)] group-hover:translate-x-0.5',
                 )}
@@ -237,7 +237,7 @@ export function Hero() {
           >
             <div
               className={cn(
-                'h-full bg-gold/80',
+                'h-full bg-ivory/80',
                 prefersReducedMotion
                   ? 'transition-none'
                   : 'transition-transform duration-700 ease-[var(--ease-luxury)]',
@@ -255,7 +255,7 @@ export function Hero() {
               aria-atomic="true"
               className="flex min-w-0 items-baseline gap-3.5 sm:items-center sm:gap-5"
             >
-              <span className="shrink-0 font-serif text-base tracking-[0.14em] text-champagne tabular-nums">
+              <span className="shrink-0 font-serif text-base tracking-[0.14em] text-ivory tabular-nums">
                 {slideCounter}
                 <span className="mx-1.5 text-ivory/35">/</span>
                 <span className="font-sans text-[0.68rem] tracking-[0.22em] text-ivory/55">
@@ -265,7 +265,7 @@ export function Hero() {
 
               <span
                 aria-hidden="true"
-                className="hidden h-3.5 w-px shrink-0 bg-gold/35 sm:block"
+                className="hidden h-3.5 w-px shrink-0 bg-ivory/35 sm:block"
               />
 
               <p className="font-serif text-[1.05rem] leading-snug tracking-[0.015em] text-ivory/90 sm:truncate md:text-lg">
@@ -283,7 +283,7 @@ export function Hero() {
                 type="button"
                 onClick={showPrevious}
                 aria-label="Previous installation"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center border border-ivory/15 bg-ink/30 text-ivory/80 transition-colors duration-300 hover:border-gold/60 hover:bg-ink/55 hover:text-champagne focus-visible:border-gold focus-visible:text-champagne"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center border border-ivory/15 bg-ink/30 text-ivory/80 transition-colors duration-300 hover:border-ivory/60 hover:bg-ink/55 hover:text-ivory focus-visible:border-ivory focus-visible:text-ivory"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -302,10 +302,10 @@ export function Hero() {
                       : 'Resume slideshow'
                 }
                 className={cn(
-                  'inline-flex min-h-11 min-w-11 items-center justify-center border border-ivory/15 bg-ink/30 text-ivory/80 transition-colors duration-300 focus-visible:border-gold focus-visible:text-champagne',
+                  'inline-flex min-h-11 min-w-11 items-center justify-center border border-ivory/15 bg-ink/30 text-ivory/80 transition-colors duration-300 focus-visible:border-ivory focus-visible:text-ivory',
                   prefersReducedMotion
                     ? 'cursor-not-allowed opacity-45'
-                    : 'hover:border-gold/60 hover:bg-ink/55 hover:text-champagne',
+                    : 'hover:border-ivory/60 hover:bg-ink/55 hover:text-ivory',
                 )}
               >
                 {isAutoPlaying ? (
@@ -322,7 +322,7 @@ export function Hero() {
                 type="button"
                 onClick={showNext}
                 aria-label="Next installation"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center border border-ivory/15 bg-ink/30 text-ivory/80 transition-colors duration-300 hover:border-gold/60 hover:bg-ink/55 hover:text-champagne focus-visible:border-gold focus-visible:text-champagne"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center border border-ivory/15 bg-ink/30 text-ivory/80 transition-colors duration-300 hover:border-ivory/60 hover:bg-ink/55 hover:text-ivory focus-visible:border-ivory focus-visible:text-ivory"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>

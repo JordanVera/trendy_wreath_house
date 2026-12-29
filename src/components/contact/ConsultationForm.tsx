@@ -116,23 +116,23 @@ export function ConsultationForm() {
     return (
       <div
         role="status"
-        className="border border-gold/35 bg-charcoal p-8 md:p-12"
+        className="border border-ink/10 bg-alabaster p-8 md:p-12"
       >
-        <CheckCircle2 className="h-9 w-9 text-gold" />
+        <CheckCircle2 className="h-9 w-9 text-ink" />
         <p className="mt-5 eyebrow">Inquiry Received</p>
-        <h2 className="mt-3 font-serif text-4xl leading-tight text-ivory">
+        <h2 className="mt-3 font-serif text-4xl leading-tight text-ink">
           Thank you for reaching out.
         </h2>
-        <p className="mt-5 max-w-lg text-base leading-relaxed text-ivory/80">
-          We have received your <span className="text-champagne">{submitted.projectLabel}</span>{" "}
+        <p className="mt-5 max-w-lg text-base leading-relaxed text-ink/80">
+          We have received your <span className="text-ink">{submitted.projectLabel}</span>{" "}
           inquiry and look forward to learning more about your space. Our studio will respond
           within 1–2 business days.
         </p>
         {!submitted.delivered ? (
-          <p className="mt-4 max-w-lg border-l-2 border-gold/60 pl-4 text-xs leading-relaxed text-muted">
+          <p className="mt-4 max-w-lg border-l-2 border-ink/40 pl-4 text-xs leading-relaxed text-muted">
             Preview mode: email delivery is ready to activate once Resend credentials are added.
             For immediate assistance, reach us at{" "}
-            <a href={`mailto:${contact.email}`} className="text-champagne underline">
+            <a href={`mailto:${contact.email}`} className="text-ink underline">
               {contact.email}
             </a>{" "}
             or {contact.phones[0]}.
@@ -156,7 +156,7 @@ export function ConsultationForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-8 border border-gold/20 bg-charcoal p-7 md:p-10"
+      className="flex flex-col gap-8 border border-ink/10 bg-alabaster p-7 md:p-10"
     >
       {/* Honeypot */}
       <div className="sr-only" aria-hidden="true">
@@ -174,7 +174,7 @@ export function ConsultationForm() {
 
       {/* Project Type */}
       <div>
-        <p className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">Project Type</p>
+        <p className="text-[0.68rem] tracking-[0.22em] text-ink uppercase">Project Type</p>
         <div className="mt-3 flex flex-wrap gap-2.5">
           {PROJECT_OPTIONS.map((option) => {
             const selected = selectedProjectType === option.id;
@@ -187,8 +187,8 @@ export function ConsultationForm() {
                 className={cn(
                   "min-h-10 border px-4 text-xs tracking-[0.16em] uppercase transition-colors",
                   selected
-                    ? "border-gold bg-gold font-medium text-ink"
-                    : "border-gold/25 bg-ink/50 text-ivory/80 hover:border-gold/60 hover:text-champagne",
+                    ? "border-ink bg-ink font-medium text-ivory"
+                    : "border-ink/15 bg-ivory text-ink/80 hover:border-ink/50 hover:text-ink",
                 )}
               >
                 {option.label}
@@ -200,7 +200,7 @@ export function ConsultationForm() {
 
       {/* Season / Timeline */}
       <div>
-        <label htmlFor="inquiry-season" className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">
+        <label htmlFor="inquiry-season" className="text-[0.68rem] tracking-[0.22em] text-ink uppercase">
           Target Season or Timeline
         </label>
         <select
@@ -208,10 +208,10 @@ export function ConsultationForm() {
           name="season"
           value={values.season}
           onChange={(event) => setValues((current) => ({ ...current, season: event.target.value }))}
-          className="mt-3 w-full border border-gold/30 bg-ink px-4 py-3.5 text-sm text-ivory outline-none transition-colors focus:border-gold"
+          className="mt-3 w-full border border-ink/20 bg-ivory px-4 py-3.5 text-sm text-ink outline-none transition-colors focus:border-ink"
         >
           {SEASON_OPTIONS.map((option) => (
-            <option key={option} value={option} className="bg-ink text-ivory">
+            <option key={option} value={option} className="bg-ivory text-ink">
               {option}
             </option>
           ))}
@@ -263,7 +263,7 @@ export function ConsultationForm() {
 
       {/* Details */}
       <div>
-        <label htmlFor="inquiry-message" className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">
+        <label htmlFor="inquiry-message" className="text-[0.68rem] tracking-[0.22em] text-ink uppercase">
           Tell Us About Your Space *
         </label>
         <textarea
@@ -275,17 +275,17 @@ export function ConsultationForm() {
           placeholder="Share which rooms, entrances, or commercial spaces you would like styled, your preferred color palette, and any target dates..."
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "inquiry-message-error" : undefined}
-          className="mt-3 w-full resize-y border border-gold/30 bg-ink px-4 py-3.5 text-sm leading-relaxed text-ivory placeholder:text-muted/60 outline-none transition-colors focus:border-gold"
+          className="mt-3 w-full resize-y border border-ink/20 bg-ivory px-4 py-3.5 text-sm leading-relaxed text-ink placeholder:text-muted/60 outline-none transition-colors focus:border-ink"
         />
         {errors.message ? (
-          <p id="inquiry-message-error" className="mt-2 text-xs text-champagne">
+          <p id="inquiry-message-error" className="mt-2 text-xs text-ink">
             {errors.message}
           </p>
         ) : null}
       </div>
 
       {serverError ? (
-        <p role="alert" className="border border-champagne/40 bg-espresso px-4 py-3 text-sm text-champagne">
+        <p role="alert" className="border border-ink/20 bg-ivory px-4 py-3 text-sm text-ink">
           {serverError}
         </p>
       ) : null}
@@ -327,7 +327,7 @@ function InputField({
   const errorId = `${id}-error`;
   return (
     <div>
-      <label htmlFor={id} className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">
+      <label htmlFor={id} className="text-[0.68rem] tracking-[0.22em] text-ink uppercase">
         {label}
       </label>
       <input
@@ -340,10 +340,10 @@ function InputField({
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
-        className="mt-3 w-full border border-gold/30 bg-ink px-4 py-3.5 text-sm text-ivory placeholder:text-muted/60 outline-none transition-colors focus:border-gold"
+        className="mt-3 w-full border border-ink/20 bg-ivory px-4 py-3.5 text-sm text-ink placeholder:text-muted/60 outline-none transition-colors focus:border-ink"
       />
       {error ? (
-        <p id={errorId} className="mt-2 text-xs text-champagne">
+        <p id={errorId} className="mt-2 text-xs text-ink">
           {error}
         </p>
       ) : null}

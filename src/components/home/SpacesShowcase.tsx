@@ -41,12 +41,12 @@ export function SpacesShowcase() {
     <section aria-labelledby="spaces-heading" className="bg-alabaster py-24 text-ink lg:py-32">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
         <Reveal>
-          <p className="text-[0.72rem] font-medium tracking-[0.28em] text-[#8a6f39] uppercase">
+          <p className="text-[0.72rem] font-medium tracking-[0.28em] text-ink uppercase">
             Two Worlds · One Standard
           </p>
           <h2 id="spaces-heading" className="display-page mt-4 max-w-3xl text-ink">
             Tailored for private homes
-            <span className="mt-1 block italic text-[#6d5629]">and distinguished businesses.</span>
+            <span className="mt-1 block italic text-ink/70">and distinguished businesses.</span>
           </h2>
         </Reveal>
 
@@ -65,7 +65,7 @@ export function SpacesShowcase() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-8 md:p-10">
-                  <p className="text-[0.68rem] font-medium tracking-[0.24em] text-[#8a6f39] uppercase">
+                  <p className="text-[0.68rem] font-medium tracking-[0.24em] text-ink uppercase">
                     {space.eyebrow}
                   </p>
                   <h3 className="mt-3 font-serif text-4xl leading-none text-ink">{space.title}</h3>
@@ -73,7 +73,7 @@ export function SpacesShowcase() {
                   <ul className="mt-6 flex flex-col gap-2.5 border-t border-ink/10 pt-6 text-sm text-ink/80">
                     {space.bullets.map((bullet) => (
                       <li key={bullet} className="flex items-center gap-3">
-                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-[#9b7d42]" />
+                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-ink" />
                         <span>{bullet}</span>
                       </li>
                     ))}

@@ -13,14 +13,14 @@ export async function CourseCatalog({ canceledId }: { canceledId?: string }) {
 
   if (status !== "connected" || offers.length === 0) {
     return (
-      <section className="bg-ink py-20 text-ivory lg:py-28">
+      <section className="bg-ivory py-20 text-ink lg:py-28">
         <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
-          <div className="grid items-center gap-12 border border-gold/25 bg-charcoal p-8 md:p-14 lg:grid-cols-12">
+          <div className="grid items-center gap-12 border border-ink/10 bg-alabaster p-8 md:p-14 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="eyebrow">
                 {status === "error" ? "Temporary Sync Issue" : "Live Stripe Catalog"}
               </p>
-              <h2 className="display-page mt-4 text-ivory">
+              <h2 className="display-page mt-4 text-ink">
                 {status === "error"
                   ? "Unable to reach the Academy catalog right now."
                   : "The Trendy Wreath Academy."}
@@ -41,7 +41,7 @@ export async function CourseCatalog({ canceledId }: { canceledId?: string }) {
               </div>
             </div>
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/4.5] overflow-hidden border border-gold/20 bg-espresso">
+              <div className="relative aspect-[4/4.5] overflow-hidden border border-ink/10 bg-ivory">
                 <Image
                   src="/images/portfolio/img-0994.webp"
                   alt="Detailed studio ribbon and gilded magnolia work from The Trendy Wreath House"
@@ -60,12 +60,12 @@ export async function CourseCatalog({ canceledId }: { canceledId?: string }) {
   return (
     <>
       {canceled ? (
-        <div className="bg-espresso border-b border-gold/25">
+        <div className="bg-alabaster border-b border-ink/10">
           <p
-            className="mx-auto max-w-[1600px] px-6 py-4 text-sm text-champagne lg:px-12"
+            className="mx-auto max-w-[1600px] px-6 py-4 text-sm text-ink/80 lg:px-12"
             role="status"
           >
-            Checkout for <span className="font-medium text-ivory">{canceled.title}</span> was closed
+            Checkout for <span className="font-medium text-ink">{canceled.title}</span> was closed
             before payment. Nothing was charged.
           </p>
         </div>
@@ -74,14 +74,14 @@ export async function CourseCatalog({ canceledId }: { canceledId?: string }) {
       {featured ? <FeaturedCourse offer={featured} /> : null}
 
       {lessons.length > 0 ? (
-        <section id="lessons" className="bg-ink py-24 text-ivory lg:py-32">
+        <section id="lessons" className="bg-ivory py-24 text-ink lg:py-32">
           <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="eyebrow">Available Online</p>
-                <h2 className="display-page mt-4 max-w-2xl text-ivory">
+                <h2 className="display-page mt-4 max-w-2xl text-ink">
                   Studio lessons &amp;
-                  <span className="mt-1 block italic text-champagne">signature techniques.</span>
+                  <span className="mt-1 block italic text-ink/70">signature techniques.</span>
                 </h2>
               </div>
               <p className="text-xs tracking-[0.2em] text-muted uppercase">
@@ -117,7 +117,7 @@ function FeaturedCourse({ offer }: { offer: CourseOffer }) {
           />
         </div>
         <div className="lg:col-span-7">
-          <p className="text-[0.72rem] font-medium tracking-[0.26em] text-[#8a6f39] uppercase">
+          <p className="text-[0.72rem] font-medium tracking-[0.26em] text-ink uppercase">
             Featured · {offer.kicker}
           </p>
           <h2 className="display-page mt-4 text-ink">{offer.title}</h2>
@@ -130,7 +130,7 @@ function FeaturedCourse({ offer }: { offer: CourseOffer }) {
             <ul className="mt-8 flex max-w-xl flex-col gap-3 border-t border-ink/15 pt-7 text-sm text-ink/80 md:text-base">
               {offer.details.map((detail) => (
                 <li key={detail} className="flex items-start gap-3">
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#9b7d42]" />
+                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 bg-ink" />
                   <span>{detail}</span>
                 </li>
               ))}
@@ -154,8 +154,8 @@ function FeaturedCourse({ offer }: { offer: CourseOffer }) {
 
 function CourseCard({ offer }: { offer: CourseOffer }) {
   return (
-    <article className="flex h-full flex-col border border-gold/20 bg-charcoal transition-colors hover:border-gold/45">
-      <div className="image-mask relative aspect-[4/4.5] overflow-hidden bg-espresso">
+    <article className="flex h-full flex-col border border-ink/10 bg-alabaster transition-colors hover:border-ink/40">
+      <div className="image-mask relative aspect-[4/4.5] overflow-hidden bg-ivory">
         <Image
           src={offer.image}
           alt={offer.alt}
@@ -166,31 +166,31 @@ function CourseCard({ offer }: { offer: CourseOffer }) {
       </div>
       <div className="flex flex-1 flex-col p-7">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[0.66rem] tracking-[0.22em] text-gold uppercase">{offer.kicker}</p>
+          <p className="text-[0.66rem] tracking-[0.22em] text-ink uppercase">{offer.kicker}</p>
           {offer.duration ? (
             <p className="text-[0.66rem] tracking-[0.18em] text-muted uppercase">
               {offer.duration}
             </p>
           ) : null}
         </div>
-        <h3 className="mt-3 font-serif text-3xl leading-tight text-ivory">{offer.title}</h3>
+        <h3 className="mt-3 font-serif text-3xl leading-tight text-ink">{offer.title}</h3>
         {offer.summary ? (
           <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">{offer.summary}</p>
         ) : (
           <div className="flex-1" />
         )}
         {offer.details.length > 0 ? (
-          <ul className="mt-5 flex flex-col gap-2 border-t border-gold/15 pt-5 text-xs text-ivory/75">
+          <ul className="mt-5 flex flex-col gap-2 border-t border-ink/10 pt-5 text-xs text-ink/75">
             {offer.details.map((detail) => (
               <li key={detail} className="flex items-center gap-2.5">
-                <span aria-hidden="true" className="h-1 w-1 shrink-0 bg-gold" />
+                <span aria-hidden="true" className="h-1 w-1 shrink-0 bg-ink" />
                 <span>{detail}</span>
               </li>
             ))}
           </ul>
         ) : null}
-        <div className="mt-7 flex items-center justify-between gap-4 border-t border-gold/15 pt-6">
-          <p className="font-serif text-2xl text-champagne">{offer.priceLabel}</p>
+        <div className="mt-7 flex items-center justify-between gap-4 border-t border-ink/10 pt-6">
+          <p className="font-serif text-2xl text-ink">{offer.priceLabel}</p>
           <EnrollForm productId={offer.id} label="Enroll" />
         </div>
       </div>

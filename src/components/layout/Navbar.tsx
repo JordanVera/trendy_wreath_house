@@ -15,6 +15,7 @@ export function Navbar() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
+  const overlay = pathname === "/" && !solid && !open;
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 24);
@@ -68,9 +69,11 @@ export function Navbar() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-40 transition-all duration-500",
-        solid || open
-          ? "border-b border-gold/20 bg-ink/92 py-2.5 backdrop-blur-md"
-          : "border-b border-transparent bg-gradient-to-b from-ink/80 via-ink/35 to-transparent py-4",
+        open
+          ? "border-b border-ink/10 bg-ivory py-2.5"
+          : overlay
+            ? "border-b border-transparent bg-gradient-to-b from-ink/80 via-ink/35 to-transparent py-4"
+            : "border-b border-ink/10 bg-ivory/95 py-2.5 backdrop-blur-md",
       )}
     >
       <div className="mx-auto flex h-[var(--header-height)] max-w-[1600px] items-center justify-between px-6 lg:px-12">
@@ -84,8 +87,15 @@ export function Navbar() {
             className="h-14 w-14 object-contain transition-transform duration-500 group-hover:scale-[1.03] md:h-16 md:w-16"
           />
           <span className="hidden flex-col xl:flex">
-            <span className="font-serif text-lg tracking-wide text-ivory">{site.name}</span>
-            <span className="text-[0.6rem] tracking-[0.26em] text-gold/90 uppercase">
+            <span className={cn("font-serif text-lg tracking-wide", overlay ? "text-ivory" : "text-ink")}>
+              {site.name}
+            </span>
+            <span
+              className={cn(
+                "text-[0.6rem] tracking-[0.26em] uppercase",
+                overlay ? "text-ivory/80" : "text-ink/70",
+              )}
+            >
               Seasonal &amp; Architectural Décor
             </span>
           </span>
@@ -97,7 +107,7 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               data-active={isActive(item.href)}
-              className="nav-link"
+              className={cn("nav-link", overlay && "nav-link-on-dark")}
             >
               {item.label}
             </Link>
@@ -105,18 +115,26 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href="/contact" className="btn-outline hidden sm:inline-flex">
+          <Link
+            href="/contact"
+            className={cn("hidden sm:inline-flex", overlay ? "btn-outline-light" : "btn-outline")}
+          >
             Book Consultation
           </Link>
           <button
             ref={menuButtonRef}
             type="button"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border border-gold/30 px-3 text-[0.7rem] tracking-[0.22em] text-ivory uppercase transition-colors hover:border-gold lg:hidden"
+            className={cn(
+              "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border px-3 text-[0.7rem] tracking-[0.22em] uppercase transition-colors lg:hidden",
+              overlay
+                ? "border-ivory/30 text-ivory hover:border-ivory"
+                : "border-ink/20 text-ink hover:border-ink",
+            )}
             aria-expanded={open}
             aria-controls={menuId}
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? <X className="h-4 w-4 text-gold" /> : <Menu className="h-4 w-4 text-gold" />}
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             <span>{open ? "Close" : "Menu"}</span>
           </button>
         </div>
@@ -128,9 +146,9 @@ export function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          className="fixed inset-0 z-50 flex flex-col bg-ink px-6 pt-6 pb-10 lg:hidden"
+          className="fixed inset-0 z-50 flex flex-col bg-ivory px-6 pt-6 pb-10 lg:hidden"
         >
-          <div className="flex items-center justify-between border-b border-gold/20 pb-5">
+          <div className="flex items-center justify-between border-b border-ink/10 pb-5">
             <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-3">
               <Image
                 src="/images/brand/logo.png"
@@ -139,15 +157,15 @@ export function Navbar() {
                 height={64}
                 className="h-12 w-12 object-contain"
               />
-              <span className="font-serif text-lg text-ivory">{site.name}</span>
+              <span className="font-serif text-lg text-ink">{site.name}</span>
             </Link>
             <button
               ref={closeRef}
               type="button"
-              className="inline-flex min-h-11 items-center gap-2 px-2 text-[0.72rem] tracking-[0.22em] text-ivory uppercase"
+              className="inline-flex min-h-11 items-center gap-2 px-2 text-[0.72rem] tracking-[0.22em] text-ink uppercase"
               onClick={() => setOpen(false)}
             >
-              <X className="h-4 w-4 text-gold" />
+              <X className="h-4 w-4" />
               Close
             </button>
           </div>
@@ -159,11 +177,11 @@ export function Navbar() {
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "flex items-baseline gap-4 border-b border-gold/10 pb-3 font-serif text-[clamp(2rem,9vw,3.1rem)] leading-none transition-colors",
-                  isActive(item.href) ? "text-champagne" : "text-ivory hover:text-champagne",
+                  "flex items-baseline gap-4 border-b border-ink/10 pb-3 font-serif text-[clamp(2rem,9vw,3.1rem)] leading-none transition-colors",
+                  isActive(item.href) ? "text-ink" : "text-ink/80 hover:text-ink",
                 )}
               >
-                <span className="font-sans text-xs tracking-[0.22em] text-gold">
+                <span className="font-sans text-xs tracking-[0.22em] text-ink/55">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 {item.label}
@@ -172,7 +190,7 @@ export function Navbar() {
           </nav>
 
           <div className="mt-auto pt-8 text-sm text-muted">
-            <p className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">{contact.location}</p>
+            <p className="text-[0.68rem] tracking-[0.22em] text-ink uppercase">{contact.location}</p>
             <p className="mt-2">{contact.email}</p>
           </div>
         </div>
